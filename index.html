@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#131a2b;--panel:#1f2a44;--line:#34446b;--text:#eef2ff;--mute:#9caad0;--gold:#ffc24b;--led:#4be3c1}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+body{min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
 main{max-width:440px;margin:auto;text-align:center}
 h1{font-size:34px;color:var(--gold);margin-top:14px;font-variant-numeric:tabular-nums}
 .sub{color:var(--mute)}
@@ -31,17 +31,20 @@ h2{font-size:17px;text-align:left;margin:14px 0 8px}
 <p class="sub"><span id="rate">0</span> монет/с, за клик <span id="power">1</span></p>
 <p class="sub" id="note"></p>
 <button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button>
+<h2>Перерождение</h2><div id="rebirth"></div>
 <h2>Бонусы</h2><div id="bonus"></div>
+<h2>Магазин за звёзды</h2><div id="stars"></div>
 <h2>Криптовалюты</h2><div id="coins"></div>
 <h2>Оборудование</h2><div id="shop"></div>
 <h2>Улучшения</h2><div id="ups"></div>
+<h2>Фон</h2><div id="bgs" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>
 <button id="reset">Начать заново</button>
 </main>
 <script>
 const KEY='miningFarm1';
 const GEAR=[['Старый ноутбук',15,.5],['Видеокарта',100,4],['Ферма из 8 карт',1100,30],['ASIC-майнер',12000,200],['Дата-центр',130000,1400]];
 const UPS=[['Мощный клик','Клик даёт вдвое больше',50,5],['Разгон','Вся ферма +25%',500,4]];
-const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,t:Date.now()});
+const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,t:Date.now()});
 // название, значок, цена, множитель клика
 const COINS=[['Bitcoin','₿',0,1],['Ethereum','Ξ',1000,3],['Litecoin','Ł',20000,8],['Dogecoin','Ð',250000,20],['Toncoin','TON',3000000,50]];
 const $=id=>document.getElementById(id);
@@ -56,6 +59,10 @@ try{
     s.ups=s.ups.map((_,i)=>num(d.ups?.[i]));
     s.coin=Math.min(Math.floor(num(d.coin)),COINS.length-1);
     s.day=num(d.day);s.streak=num(d.streak);s.refs=num(d.refs);
+    s.paid=num(d.paid);s.sol=d.sol?1:0;
+    s.bg=Math.min(Math.floor(num(d.bg)),3);
+    s.reb=Math.floor(num(d.reb));
+    s.gift=num(d.gift);
     s.t=num(d.t)||Date.now();
   }
 }catch(e){}
@@ -65,8 +72,8 @@ const fmt=n=>{
   while(n>=1000&&i<u.length-1){n/=1000;i++}
   return (i?n.toFixed(2):Math.floor(n))+u[i];
 };
-const rate=()=>GEAR.reduce((a,g,i)=>a+g[2]*s.gear[i],0)*(1+.25*s.ups[1]);
-const power=()=>(2**s.ups[0]+Math.floor(rate()*.05))*COINS[s.coin][3];
+const rate=()=>GEAR.reduce((a,g,i)=>a+g[2]*s.gear[i],0)*(1+.25*s.ups[1])*(1+s.reb);
+const power=()=>(2**s.ups[0]*(1+s.reb)+Math.floor(rate()*.05))*COINS[s.coin][3]*(s.sol?2:1);
 const gearCost=i=>Math.ceil(GEAR[i][1]*1.15**s.gear[i]);
 const upCost=i=>Math.ceil(UPS[i][2]*UPS[i][3]**s.ups[i]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Сохранение недоступно в этом браузере'}};
@@ -162,7 +169,52 @@ function claimRefs(){
   s.money+=gain;s.refs=friends;
   $('note').textContent='За приглашённых друзей: +'+fmt(gain);
 }
+// покупки за Telegram Stars: ссылки на счета присылает бот
+const STARS=[['c1','10 000 монет',25,10000],['c2','1 000 000 монет',100,1000000],['sol','Solana: клик ×2 навсегда',150,0]];
+const stars=STARS.map(([id,name,price,coins])=>button('stars',()=>{
+  const link=query.get(id),tg=window.Telegram?.WebApp;
+  if(!link||!tg?.openInvoice){$('note').textContent='Откройте игру кнопкой «Играть» в боте';return}
+  tg.openInvoice(link,status=>{
+    if(status!=='paid')return;
+    tick();
+    if(coins){s.money+=coins;s.paid+=coins}else s.sol=1;
+    $('note').textContent='Покупка получена, спасибо!';
+    render();save();
+  });
+}));
+// восстановление покупок, записанных у бота
+function claimPaid(){
+  const total=Math.max(Number(query.get('bought'))||0,0);
+  if(total>s.paid){s.money+=total-s.paid;s.paid=total}
+  if(query.get('has_sol')==='1')s.sol=1;
+  const g=Math.max(Number(query.get('gift'))||0,0);
+  if(g>s.gift){s.money+=g-s.gift;$('note').textContent='Начислено: '+fmt(g-s.gift);s.gift=g}
+}
+// перерождение: 100K, 500K, 2.5M и дальше в 5 раз дороже
+const rebCost=()=>100000*5**s.reb;
+let sure=false;
+const rebBtn=button('rebirth',()=>{
+  tick();
+  if(s.money<rebCost())return;
+  if(!sure){
+    sure=true;render();
+    setTimeout(()=>{sure=false;render()},3000);
+    return;
+  }
+  const {day,streak,refs,bg,paid,sol,reb,gift}=s;
+  s={...fresh(),day,streak,refs,bg,paid,sol,gift,reb:reb+1};
+  sure=false;won=[];gaps=[];
+  $('note').textContent='Перерождение '+s.reb+': доход теперь ×'+(1+s.reb);
+  buzz();render();save();
+});
 function render(){
+  fill(rebBtn,sure?'Нажмите ещё раз для подтверждения':'Переродиться (было: '+s.reb+')','Сброс фермы, доход ×'+(2+s.reb)+' навсегда',rebCost());
+  STARS.forEach(([id,name,price],i)=>{
+    const own=id==='sol'&&s.sol;
+    fill(stars[i],name,own?'Уже куплено':'Оплата звёздами',price);
+    stars[i].querySelectorAll('b')[1].textContent=own?'✓':price+' ⭐';
+    stars[i].disabled=!!own;
+  });
   const done=s.day>=today();
   fill(bonusBtn,'Ежедневный бонус',done?'Получен, приходите завтра':'День '+nextStreak()+' из 7, нажмите',daily());
   bonusBtn.disabled=done;
@@ -175,7 +227,7 @@ function render(){
   GEAR.forEach((g,i)=>fill(shop[i],g[0]+' × '+s.gear[i],'+'+fmt(g[2]*10)+' за 10 с',gearCost(i)));
   UPS.forEach((u,i)=>fill(ups[i],u[0]+', ур. '+s.ups[i],u[1],upCost(i)));
   const c=COINS[s.coin];
-  $('coin').textContent=c[1];
+  $('coin').textContent=s.sol?'SOL':c[1];
   COINS.slice(1).forEach((v,i)=>{
     const k=i+1,b=coins[i];
     fill(b,v[0],'Клик ×'+v[3],v[2]);
@@ -205,14 +257,31 @@ $('reset').onclick=()=>{
     setTimeout(()=>{armed=false;$('reset').textContent='Начать заново'},3000);
     return;
   }
-  const {day,streak,refs}=s;
-  s={...fresh(),day,streak,refs};armed=false;$('reset').textContent='Начать заново';$('note').textContent='';
+  const {day,streak,refs,bg}=s;
+  s={...fresh(),day,streak,refs,bg};armed=false;$('reset').textContent='Начать заново';$('note').textContent='';
   save();render();
 };
 
+// фоны: название, значок узора, цвет значка, верх, низ
+const BGS=[['Золото','◆','#ffd166','#3a2a06','#120d02'],['Bitcoin','₿','#f7931a','#3b1d05','#130a04'],['Доллары','$','#5ee08a','#0b3522','#04140d'],['Бриллианты','💎','#8fe3ff','#1c1450','#070a20']];
+function paint(){
+  const [,sign,color,top,bottom]=BGS[s.bg];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"><g fill="${color}" opacity=".16" font-size="26" font-family="sans-serif"><text x="10" y="32">${sign}</text><text x="55" y="77">${sign}</text></g></svg>`;
+  const grad=`linear-gradient(${top},${bottom})`;
+  document.body.style.background=(sign?`url("data:image/svg+xml,${encodeURIComponent(svg)}"),`:'')+grad+' fixed';
+  [...$('bgs').children].forEach((b,i)=>b.style.borderColor=i===s.bg?'#ffc24b':'#34446b');
+}
+BGS.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=v[0];
+  b.style.cssText='padding:8px 12px;border-radius:10px;border:2px solid #34446b;background:#1f2a44;color:#eef2ff;font:inherit';
+  b.onclick=()=>{s.bg=i;paint();save()};
+  $('bgs').append(b);
+});
+paint();
 window.Telegram?.WebApp?.ready();
 window.Telegram?.WebApp?.expand();
-tick();claimRefs();render();save();
+tick();claimRefs();claimPaid();render();save();
 setInterval(()=>{tick();render()},200);
 setInterval(save,2000);
 addEventListener('pagehide',()=>{tick();save()});
