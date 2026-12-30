@@ -135,8 +135,9 @@ header{margin-top:12px;border-radius:32px;padding:19px}h1{color:var(--p);text-sh
 .item{border-radius:22px!important;padding:12px!important;min-height:68px;gap:12px;border-left:1px solid var(--outline)!important;animation:card-in .4s var(--ease) backwards}.item:before{content:none!important}.item .card-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:16px;color:var(--p);background:color-mix(in srgb,var(--p) 17%,transparent)}.item>span:not(.card-icon){min-width:0}.item>b{color:var(--p)!important;border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--p) 15%,transparent)!important;font-size:12px;padding:7px 10px}.item small{font-size:12px;margin-top:2px}.item:disabled{opacity:.58}.item:active:enabled{transform:scale(.96);border-radius:16px!important}@keyframes card-in{from{opacity:0;transform:translateY(12px)}}
 .float{margin:28px auto 30px;width:clamp(190px,58vw,240px)}.float:before,.float:after{display:block!important;content:"";position:absolute;inset:-9px;border:1px solid color-mix(in srgb,var(--p) 50%,transparent)!important;border-radius:36% 64% 58% 42% / 48% 38% 62% 52%!important;background:transparent!important;animation:orb 12s linear infinite!important;pointer-events:none}.float:after{inset:-17px;border-color:color-mix(in srgb,var(--p) 20%,transparent)!important;animation-direction:reverse!important;animation-duration:19s!important}
 @keyframes orb{to{transform:rotate(360deg)}}#coin{width:100%!important;height:auto!important;aspect-ratio:1;margin:0 auto;display:grid;place-items:center;border-radius:50%!important;transition:transform .25s var(--spring)}#coin .ico{width:46%;height:46%;stroke-width:1.6;filter:drop-shadow(0 2px 0 #fff6)}
-nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;padding:7px;border-radius:28px!important;display:flex;gap:8px}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:12px;border-radius:20px;transition:background .3s}nav button span{display:grid;place-items:center;height:32px;width:56px;margin:0;border-radius:18px}nav .on span{width:62px;background:color-mix(in srgb,var(--p) 25%,transparent);color:var(--p)}nav .on{color:var(--text)}
+nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;padding:7px;border-radius:28px!important;display:flex;gap:4px}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:12px;border-radius:20px;transition:background .3s}nav button span{display:grid;place-items:center;height:32px;width:56px;margin:0;border-radius:18px}nav .on span{width:62px;background:color-mix(in srgb,var(--p) 25%,transparent);color:var(--p)}nav .on{color:var(--text)}
 #bgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;align-items:center;gap:9px;text-align:left;border-radius:20px;padding:13px 10px;color:var(--text)!important;transition:transform .3s var(--spring)}.chip .swatch{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:var(--swatch);color:#15131a}.chip.on{border-color:var(--p)!important;box-shadow:inset 0 0 0 1px var(--p)!important}.chip:active{transform:scale(.94)}
+#quest-streak{padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p);font-size:13px}.quest-card{padding:14px;margin:8px 0;border:1px solid var(--outline);border-radius:22px;background:#ffffff0a;backdrop-filter:blur(16px)}.quest-head{display:flex;align-items:center;gap:12px}.quest-head small{display:block;color:var(--mute)}.quest-track{height:7px;background:#0005;border-radius:99px;overflow:hidden;margin:12px 0}.quest-track i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .35s var(--ease)}.quest-card button{width:100%;padding:10px;border-radius:15px;background:color-mix(in srgb,var(--p) 20%,transparent);color:var(--p)}.quest-card button:disabled{opacity:.55}
 #admin-settings[hidden]{display:none!important}#reset{background:var(--glass);padding:12px 20px;border-radius:20px;text-decoration:none;color:var(--mute)}
 #tree-board{height:min(68vh,560px);min-height:430px;position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:26px;background:radial-gradient(ellipse at center,#25233a99,#11111b 78%);touch-action:pan-y}.map-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.map-links line{stroke:#66617455;stroke-width:.35;stroke-dasharray:1.2 1.4;vector-effect:non-scaling-stroke;transition:stroke .3s,stroke-width .3s}.map-links line.open{stroke:color-mix(in srgb,var(--p) 45%,#514a66);stroke-dasharray:none}.map-links line.lit{stroke:#57e6a1;stroke-width:1;stroke-dasharray:none;filter:drop-shadow(0 0 3px #57e6a1)}.map-node{position:absolute;z-index:1;transform:translate(-50%,-50%);width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:visible;background:none;color:#b9b4c6}.map-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff,#d7d4e4 72%);color:#403b50;border:3px solid #817a98;box-shadow:0 0 0 3px #151421,0 0 14px #cfc7ff22;transition:transform .25s,box-shadow .25s,border-color .25s}.map-orb .ico{width:23px;height:23px}.map-node.available .map-orb{border-color:var(--p);box-shadow:0 0 0 3px #151421,0 0 19px color-mix(in srgb,var(--p) 62%,transparent)}.map-node.owned .map-orb{border-color:#4fe19b;color:#147d56;box-shadow:0 0 0 3px #151421,0 0 18px #4fe19b55}.map-node.locked{opacity:.52;filter:saturate(.6)}.map-node.selected .map-orb{transform:scale(1.13);box-shadow:0 0 0 4px var(--p),0 0 26px color-mix(in srgb,var(--p) 70%,transparent)}.map-label{font-size:10px;text-shadow:0 1px 5px #000;text-align:center;max-width:92px;line-height:1.15}.map-node.available .map-label,.map-node.owned .map-label{color:var(--p)}#tree-detail{margin-top:14px;padding:14px;border:1px solid var(--outline);border-radius:24px;background:#ffffff0b;backdrop-filter:blur(16px)}.detail-heading{display:flex;align-items:center;gap:12px}.detail-heading strong{font-size:16px}.detail-heading p{font-size:13px;color:var(--mute)}.tree-buy{display:block;width:100%;margin-top:14px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--p) 22%,#25212e);color:var(--p)}.tree-buy:disabled{opacity:.55}@media(max-width:380px){.map-node{width:65px}.map-orb{width:42px;height:42px}.map-label{font-size:9px}}
 .theme-wave{position:fixed;z-index:20;pointer-events:none;border-radius:50%;width:24px;height:24px;transform:translate(-50%,-50%) scale(0);animation:theme-wave .75s var(--ease) forwards;mix-blend-mode:screen}@keyframes theme-wave{0%{transform:translate(-50%,-50%) scale(0);opacity:.85}65%{opacity:.32}100%{transform:translate(-50%,-50%) scale(var(--reach));opacity:0}}
@@ -152,9 +153,10 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden
 <section class="on" id="t-farm"><div class="float"><button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button></div><div id="bonus"></div><h2>Перерождение</h2><div id="rebirth"></div></section>
 <section id="t-shop"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div></section>
 <section id="t-tree"><div class="section-title"><span class="section-icon" data-icon="branch"></span><div><h3>Развитие</h3><p>Выберите путь развития фермы</p></div></div><div id="tree-board" aria-label="Карта улучшений"></div><aside id="tree-detail" hidden></aside></section>
+<section id="t-quests"><div class="section-title"><span class="section-icon" data-icon="star"></span><div><h3>Задания</h3><p>Цели обновляются каждый день</p></div></div><div id="quest-streak"></div><h2>Сегодня</h2><div id="daily-quests"></div><h2>Достижения</h2><div id="achievements"></div></section>
 <section id="t-more"><div class="section-title"><span class="section-icon" data-icon="settings"></span><div><h3>Настройки</h3><p>Персонализация фермы</p></div></div><h2>Цветовая тема</h2><div id="bgs"></div><div id="admin-settings" hidden><h2>Администрирование</h2><label for="amount">Количество для выдачи</label><input id="amount" type="number" min="1" value="1000" inputmode="numeric" style="width:100%;padding:14px;border-radius:16px;border:0;background:var(--s3);color:var(--text);font:inherit;margin-bottom:8px"><div id="admin"></div></div><h2>Данные</h2><button id="reset">Начать заново</button></section>
 </main>
-<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button></nav>
+<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button><button data-t="quests"><span data-icon="star"></span>Задания</button></nav>
 <script>
 // Original line icons, drawn for this interface.
 const ART={
@@ -194,7 +196,7 @@ const BRANCH=[
  {id:'idle3',name:'Мегасеть',desc:'Доход фермы ×1.8',cost:40000,effect:'idle80',x:81,y:77,icon:'server',parent:'idle2'},
  {id:'all',name:'Нейроядро',desc:'Клик и доход ×2',cost:100000,effect:'both100',x:54,y:49,icon:'diamond',parent:'mix2'}
 ];
-const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],t:Date.now()});
+const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],quests:{},ach:[],totalClicks:0,totalBuys:0,totalEarned:0,t:Date.now()});
 // название, значок, цена, множитель клика
 const COINS=[['Bitcoin','₿',0,1],['Ethereum','Ξ',1000,3],['Litecoin','Ł',20000,8],['Dogecoin','Ð',250000,20],['Toncoin','TON',3000000,50]];
 const $=id=>document.getElementById(id);
@@ -213,7 +215,9 @@ try{
     s.bg=Math.min(Math.floor(num(d.bg)),3);
     s.reb=Math.floor(num(d.reb));
     s.gift=num(d.gift);s.taken=num(d.taken);
-    s.nodes=Array.isArray(d.nodes)?d.nodes.filter(id=>BRANCH.flat().some(node=>node.id===id)):[];
+    s.nodes=Array.isArray(d.nodes)?d.nodes.filter(id=>BRANCH.some(node=>node.id===id)):[];
+    s.quests=d.quests&&typeof d.quests==='object'?d.quests:{};s.ach=Array.isArray(d.ach)?d.ach.filter(id=>typeof id==='string'):[];
+    s.totalClicks=num(d.totalClicks);s.totalBuys=num(d.totalBuys);s.totalEarned=num(d.totalEarned);
     s.t=num(d.t)||Date.now();
   }
 }catch(e){}
@@ -240,7 +244,7 @@ function tick(offline=false){
   const now=Date.now(),dt=Math.max(now-s.t,0)/1000;
   s.t=now;
   const gain=rate()*(offline?Math.min(dt,8*3600)*0.1:dt);
-  s.money+=gain;
+  s.money+=gain;s.totalEarned+=gain;
   if(offline&&dt>5&&gain>=1)$('note').textContent='Пока вас не было, ферма добыла '+fmt(gain)+' (10% дохода)';
 }
 
@@ -255,7 +259,7 @@ function button(box,onClick){
 function buy(list,i,cost){
   tick();
   if(s.money<cost)return;
-  s.money-=cost;s[list][i]++;
+  s.money-=cost;s[list][i]++;s.totalBuys++;
   buzz();render();save();
 }
 const shop=GEAR.map((_,i)=>button('shop',()=>buy('gear',i,gearCost(i))));
@@ -265,7 +269,7 @@ const coins=COINS.slice(1).map((c,i)=>button('coins',()=>{
   const k=i+1;
   tick();
   if(k!==s.coin+1||s.money<c[2])return;
-  s.money-=c[2];s.coin=k;
+  s.money-=c[2];s.coin=k;s.totalBuys++;
   buzz();render();save();
 }));
 
@@ -392,8 +396,8 @@ const rebBtn=button('rebirth',()=>{
     setTimeout(()=>{sure=false;render()},3000);
     return;
   }
-  const {day,streak,refs,bg,paid,sol,reb,gift,taken,nodes}=s;
-  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,nodes,reb:reb+1};
+  const {day,streak,refs,bg,paid,sol,reb,gift,taken,nodes,quests,ach,totalClicks,totalBuys,totalEarned}=s;
+  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,nodes,quests,ach,totalClicks,totalBuys,totalEarned,reb:reb+1};
   sure=false;won=[];gaps=[];
   $('note').textContent='Перерождение '+s.reb+': доход теперь ×'+(1+s.reb);
   buzz();render();save();
@@ -405,7 +409,7 @@ function treeCanBuy(node){
 function treeBuy(node){
   tick();
   if(!treeCanBuy(node)||s.money<node.cost)return;
-  s.nodes.push(node.id);s.money-=node.cost;buzz();render();save();
+  s.nodes.push(node.id);s.money-=node.cost;s.totalBuys++;buzz();render();save();
   $('note').textContent='Открыто: '+node.name;
 }
 function renderTree(){
@@ -441,8 +445,50 @@ function renderTree(){
   const buy=detail.querySelector('button');buy.disabled=owned||!available||s.money<n.cost;
   buy.textContent=owned?'Установлено':!available?'Сначала откройте связь':'Открыть · '+fmt(n.cost);
 }
+const QUESTS=[
+  {id:'click',name:'Ручная смена',key:'totalClicks',goal:50,reward:500,icon:'tap'},
+  {id:'buy',name:'Модернизация',key:'totalBuys',goal:3,reward:1000,icon:'chip'},
+  {id:'earn',name:'Прибыльный день',key:'totalEarned',goal:10000,reward:1500,icon:'coin'}
+];
+const ACH=[
+  {id:'c100',name:'Быстрые руки',key:'totalClicks',goal:100,reward:1000,icon:'tap'},
+  {id:'b10',name:'Инженер',key:'totalBuys',goal:10,reward:3000,icon:'chip'},
+  {id:'e1m',name:'Первый миллион',key:'totalEarned',goal:1000000,reward:10000,icon:'diamond'},
+  {id:'r1',name:'Новая жизнь',key:'reb',goal:1,reward:5000,icon:'refresh'},
+  {id:'tree3',name:'Технолог',key:'nodes',goal:3,reward:4000,icon:'branch'}
+];
+const questValue=key=>key==='nodes'?s.nodes.length:s[key];
+function questDay(){
+  const day=today();
+  if(s.quests.day!==day)s.quests={day,base:{totalClicks:s.totalClicks,totalBuys:s.totalBuys,totalEarned:s.totalEarned,nodes:s.nodes.length},claimed:[]};
+  return s.quests;
+}
+function renderQuests(){
+  const q=questDay();
+  $('quest-streak').textContent='Ежедневные цели · обновление в полночь';
+  for(const [list,container,daily] of [[QUESTS,'daily-quests',true],[ACH,'achievements',false]]){
+    const box=$(container);
+    if(!box.children.length)list.forEach(item=>{
+      const card=document.createElement('div');card.className='quest-card';
+      card.innerHTML=`<div class="quest-head"><span class="section-icon">${icon(item.icon)}</span><div><strong>${item.name}</strong><small></small></div></div><div class="quest-track"><i></i></div><button></button>`;
+      card.querySelector('button').onclick=()=>{
+        const state=questDay(),claimed=daily?state.claimed:s.ach;
+        const progress=questValue(item.key)-(daily?(state.base?.[item.key]||0):0);
+        if(claimed.includes(item.id)||progress<item.goal)return;
+        claimed.push(item.id);s.money+=item.reward;buzz();save();render();$('note').textContent='Награда: +'+fmt(item.reward);
+      };
+      box.append(card);
+    });
+    [...box.children].forEach((card,i)=>{
+      const item=list[i],value=Math.max(0,questValue(item.key)-(daily?(q.base?.[item.key]||0):0)),claimed=(daily?q.claimed:s.ach).includes(item.id);
+      card.querySelector('small').textContent=fmt(Math.min(value,item.goal))+' / '+fmt(item.goal);
+      card.querySelector('i').style.width=Math.min(100,value/item.goal*100)+'%';
+      const btn=card.querySelector('button');btn.disabled=claimed||value<item.goal;btn.textContent=claimed?'Получено':value>=item.goal?'Забрать +'+fmt(item.reward):'Награда +'+fmt(item.reward);
+    });
+  }
+}
 function render(){
-  renderTree();
+  renderQuests();renderTree();
   const part=Math.min(s.money/rebCost(),1);
   if($('fill').style)$('fill').style.width=part*100+'%';
   $('goal').textContent=part<1?'До перерождения '+Math.floor(part*100)+'%':'Можно переродиться!';
@@ -478,7 +524,7 @@ function render(){
 $('coin').addEventListener('click',e=>{
   if(!human(e))return;
   const p=power();
-  s.money+=p;
+  s.money+=p;s.totalClicks++;
   won.push(p);if(won.length>16)won.shift();
   const el=document.createElement('div'),r=$('coin').getBoundingClientRect();
   el.className='pop';el.textContent='+'+fmt(p);
