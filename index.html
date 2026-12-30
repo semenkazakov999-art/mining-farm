@@ -138,6 +138,7 @@ header{margin-top:12px;border-radius:32px;padding:19px}h1{color:var(--p);text-sh
 nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;padding:7px;border-radius:28px!important;display:flex;gap:4px}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:12px;border-radius:20px;transition:background .3s}nav button span{display:grid;place-items:center;height:32px;width:56px;margin:0;border-radius:18px}nav .on span{width:62px;background:color-mix(in srgb,var(--p) 25%,transparent);color:var(--p)}nav .on{color:var(--text)}
 #bgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;align-items:center;gap:9px;text-align:left;border-radius:20px;padding:13px 10px;color:var(--text)!important;transition:transform .3s var(--spring)}.chip .swatch{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:var(--swatch);color:#15131a}.chip.on{border-color:var(--p)!important;box-shadow:inset 0 0 0 1px var(--p)!important}.chip:active{transform:scale(.94)}
 #market-event{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:11px 13px;border:1px solid var(--outline);border-radius:20px;background:#ffffff0b;backdrop-filter:blur(16px);transition:border-color .3s,background .3s}#market-event.live{border-color:color-mix(in srgb,var(--p) 65%,transparent);background:color-mix(in srgb,var(--p) 12%,#ffffff08);animation:event-glow 2s ease-in-out infinite alternate}#market-event .section-icon{width:38px;height:38px;border-radius:14px;flex:none}#market-event strong,#market-event small{display:block}#market-event strong{font-size:13px}#market-event small{font-size:11px;color:var(--mute)}#event-time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--p);font-size:14px}@keyframes event-glow{to{box-shadow:0 0 22px color-mix(in srgb,var(--p) 18%,transparent)}}
+.advent-card{margin:12px 0;padding:16px;border:1px solid #bceaff44;border-radius:26px;background:radial-gradient(ellipse at 85% 8%,#72c9ff30,transparent 44%),linear-gradient(145deg,#182d43ee,#151526ee 72%);box-shadow:inset 0 1px 0 #ffffff24,0 12px 30px #0004;overflow:hidden}.advent-top{display:flex;justify-content:space-between;align-items:center}.advent-top h3{font-size:21px;letter-spacing:-.03em}.advent-top>div>small{color:#9bdcff;font-size:9px;letter-spacing:.12em;font-weight:700}.advent-snow{display:grid;place-items:center;width:44px;height:44px;border-radius:16px;background:#b4e9ff1a;color:#c9f0ff}.advent-sub,.advent-count{display:block;color:#c5c6d5;font-size:11px;margin:3px 0 10px}.advent-progress{height:6px;background:#ffffff18;border-radius:99px;overflow:hidden}.advent-progress i{display:block;height:100%;background:linear-gradient(90deg,#67c9ff,#c3efff);border-radius:99px;transition:width .4s}.advent-count{margin:6px 0 13px}.advent-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.advent-day{aspect-ratio:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #ffffff15;border-radius:12px;background:#ffffff08;color:#7d8296}.advent-day span{font-weight:800;font-size:12px}.advent-day small{font-size:7px;color:#9b9eaf}.advent-day.today{color:#fff;border-color:#9de2ff;background:linear-gradient(145deg,#4caeea88,#394e8588);box-shadow:0 0 15px #75d4ff35;animation:advent-glow 1.5s ease-in-out infinite alternate}.advent-day.claimed{color:#9af0c1;background:#2bb57825;border-color:#61d8a055}.advent-day.missed{opacity:.38}.advent-day.future{opacity:.58}.advent-prize{display:flex;align-items:center;gap:9px;margin-top:14px;padding:10px;border-radius:18px;background:#ffffff0b}.advent-prize>div{min-width:0;flex:1}.advent-prize strong,.advent-prize small{display:block}.advent-prize strong{font-size:12px}.advent-prize small{color:#bac5d6;font-size:10px}.advent-prize button{padding:10px 13px;border-radius:14px;background:#a9e6ff;color:#102338;font-weight:800;font-size:12px}.advent-prize button:disabled{opacity:.5}.advent-closed{text-align:center;padding:24px}.advent-closed .advent-snow{margin:0 auto 10px}.advent-closed p{font-size:12px;color:#c5c6d5;margin-top:5px}@keyframes advent-glow{to{box-shadow:0 0 22px #75d4ff70;transform:scale(1.04)}}
 .case-hint{margin:0 4px 10px;font-size:12px}.case-roll{height:82px;position:relative;overflow:hidden;margin:12px -4px 5px;border:1px solid color-mix(in srgb,var(--case-color) 28%,transparent);border-radius:17px;background:#090a12;opacity:.65;transition:opacity .25s,box-shadow .25s}.case-roll.spinning{opacity:1;box-shadow:0 0 20px color-mix(in srgb,var(--case-color) 25%,transparent)}.roll-marker{position:absolute;z-index:2;left:50%;top:0;bottom:0;width:3px;background:var(--case-color);transform:translateX(-50%);box-shadow:0 0 12px var(--case-color)}.roll-marker:before,.roll-marker:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent}.roll-marker:before{top:0;border-top:9px solid var(--case-color)}.roll-marker:after{bottom:0;border-bottom:9px solid var(--case-color)}.roll-track{height:100%;display:flex;align-items:center;gap:8px;padding:0 8px;width:max-content;will-change:transform}.roll-item{width:104px;height:62px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff0a;color:var(--mute);transition:background .25s,box-shadow .25s,transform .25s}.roll-item i{display:grid;place-items:center;color:var(--case-color)}.roll-item .ico{width:21px;height:21px}.roll-item b{font-size:10px;white-space:nowrap}.roll-item.winner-landed{background:color-mix(in srgb,var(--case-color) 24%,#181520);color:white;box-shadow:inset 0 0 0 1px var(--case-color),0 0 17px color-mix(in srgb,var(--case-color) 45%,transparent);transform:scale(1.06)}.case-card{margin:10px 0;padding:13px;border:1px solid color-mix(in srgb,var(--case-color) 45%,transparent);border-radius:23px;background:linear-gradient(130deg,color-mix(in srgb,var(--case-color) 12%,transparent),#ffffff08);backdrop-filter:blur(16px);transition:transform .2s}.case-card:active{transform:scale(.985)}.case-card .section-icon{color:var(--case-color);background:color-mix(in srgb,var(--case-color) 18%,transparent)}.case-card details{margin:10px 0;color:var(--mute);font-size:12px}.case-card summary{cursor:pointer;color:var(--text);padding:4px 0}.case-card details p{display:flex;justify-content:space-between;padding:4px 6px}.case-card details b{color:var(--case-color)}.case-card>button{width:100%;padding:11px;border-radius:16px;background:color-mix(in srgb,var(--case-color) 20%,transparent);color:var(--case-color);font-weight:700}.case-card>button:disabled{opacity:.42}#case-result{display:flex;align-items:center;gap:12px;max-height:0;opacity:0;overflow:hidden;padding:0 13px;margin:0;border:1px solid transparent;border-radius:20px;transition:all .35s var(--spring)}#case-result.show{max-height:90px;opacity:1;padding:12px 13px;margin:10px 0;border-color:var(--outline);background:#ffffff0b;animation:case-pop .45s var(--spring)}#case-result strong,#case-result small{display:block}#case-result small{color:var(--mute);font-size:12px}@keyframes case-pop{from{transform:scale(.9) translateY(8px)}}
 #quest-streak{padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p);font-size:13px}.quest-card{padding:14px;margin:8px 0;border:1px solid var(--outline);border-radius:22px;background:#ffffff0a;backdrop-filter:blur(16px)}.quest-head{display:flex;align-items:center;gap:12px}.quest-head small{display:block;color:var(--mute)}.quest-track{height:7px;background:#0005;border-radius:99px;overflow:hidden;margin:12px 0}.quest-track i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .35s var(--ease)}.quest-card button{width:100%;padding:10px;border-radius:15px;background:color-mix(in srgb,var(--p) 20%,transparent);color:var(--p)}.quest-card button:disabled{opacity:.55}
 #admin-settings[hidden]{display:none!important}#reset{background:var(--glass);padding:12px 20px;border-radius:20px;text-decoration:none;color:var(--mute)}
@@ -156,7 +157,7 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden
 <section class="on" id="t-farm"><div id="market-event" aria-live="off"><span class="section-icon" id="event-icon"></span><div><strong id="event-name"></strong><small id="event-info"></small></div><b id="event-time"></b></div><div class="float"><button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button></div><div id="bonus"></div><h2>Перерождение</h2><div id="rebirth"></div></section>
 <section id="t-shop"><div id="shop-home"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div><h2>Кейсы</h2><p class="sub case-hint">Выбери контейнер и проверь его содержимое</p><div id="cases"></div></div><div id="case-page" hidden></div></section>
 <section id="t-tree"><div class="section-title"><span class="section-icon" data-icon="branch"></span><div><h3>Развитие</h3><p>Выберите путь развития фермы</p></div></div><div id="tree-board" aria-label="Карта улучшений"></div><aside id="tree-detail" hidden></aside></section>
-<section id="t-quests"><div class="section-title"><span class="section-icon" data-icon="star"></span><div><h3>Задания</h3><p>Цели обновляются каждый день</p></div></div><div id="quest-streak"></div><h2>Сегодня</h2><div id="daily-quests"></div><h2>Достижения</h2><div id="achievements"></div></section>
+<section id="t-quests"><div class="section-title"><span class="section-icon" data-icon="star"></span><div><h3>Задания</h3><p>Цели обновляются каждый день</p></div></div><div id="advent"></div><div id="quest-streak"></div><h2>Сегодня</h2><div id="daily-quests"></div><h2>Достижения</h2><div id="achievements"></div></section>
 <section id="t-more"><div class="section-title"><span class="section-icon" data-icon="settings"></span><div><h3>Настройки</h3><p>Персонализация фермы</p></div></div><h2>Цветовая тема</h2><div id="bgs"></div><div id="admin-settings" hidden><h2>Администрирование</h2><label for="amount">Количество для выдачи</label><input id="amount" type="number" min="1" value="1000" inputmode="numeric" style="width:100%;padding:14px;border-radius:16px;border:0;background:var(--s3);color:var(--text);font:inherit;margin-bottom:8px"><div id="admin"></div></div><h2>Данные</h2><button id="reset">Начать заново</button></section>
 </main>
 <nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button><button data-t="quests"><span data-icon="star"></span>Задания</button></nav>
@@ -199,7 +200,7 @@ const BRANCH=[
  {id:'idle3',name:'Мегасеть',desc:'Доход фермы ×1.8',cost:40000,effect:'idle80',x:81,y:77,icon:'server',parent:'idle2'},
  {id:'all',name:'Нейроядро',desc:'Клик и доход ×2',cost:100000,effect:'both100',x:54,y:49,icon:'diamond',parent:'mix2'}
 ];
-const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],quests:{},ach:[],totalClicks:0,totalBuys:0,totalEarned:0,t:Date.now()});
+const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],quests:{},ach:[],advent:[],totalClicks:0,totalBuys:0,totalEarned:0,t:Date.now()});
 // название, значок, цена, множитель клика
 const COINS=[['Bitcoin','₿',0,1],['Ethereum','Ξ',1000,3],['Litecoin','Ł',20000,8],['Dogecoin','Ð',250000,20],['Toncoin','TON',3000000,50]];
 const $=id=>document.getElementById(id);
@@ -220,6 +221,7 @@ try{
     s.gift=num(d.gift);s.taken=num(d.taken);
     s.nodes=Array.isArray(d.nodes)?d.nodes.filter(id=>BRANCH.some(node=>node.id===id)):[];
     s.quests=d.quests&&typeof d.quests==='object'?d.quests:{};s.ach=Array.isArray(d.ach)?d.ach.filter(id=>typeof id==='string'):[];
+    s.advent=Array.isArray(d.advent)?d.advent.filter(n=>Number.isInteger(n)&&n>=0&&n<31):[];
     s.totalClicks=num(d.totalClicks);s.totalBuys=num(d.totalBuys);s.totalEarned=num(d.totalEarned);
     s.t=num(d.t)||Date.now();
   }
@@ -431,8 +433,8 @@ const rebBtn=button('rebirth',()=>{
     setTimeout(()=>{sure=false;render()},3000);
     return;
   }
-  const {day,streak,refs,bg,paid,sol,reb,gift,taken,nodes,quests,ach,totalClicks,totalBuys,totalEarned}=s;
-  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,nodes,quests,ach,totalClicks,totalBuys,totalEarned,reb:reb+1};
+  const {day,streak,refs,bg,paid,sol,reb,gift,taken,nodes,quests,ach,advent,totalClicks,totalBuys,totalEarned}=s;
+  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,nodes,quests,ach,advent,totalClicks,totalBuys,totalEarned,reb:reb+1};
   sure=false;won=[];gaps=[];
   $('note').textContent='Перерождение '+s.reb+': доход теперь ×'+(1+s.reb);
   buzz();render();save();
@@ -480,6 +482,34 @@ function renderTree(){
   const buy=detail.querySelector('button');buy.disabled=owned||!available||s.money<n.cost;
   buy.textContent=owned?'Установлено':!available?'Сначала откройте связь':'Открыть · '+fmt(n.cost);
 }
+// Новогодний адвент: 31 декабря 2026 — 30 января 2027 включительно.
+const ADVENT_START=Date.UTC(2026,11,31),ADVENT_END=Date.UTC(2027,0,31);
+const ADVENT_REWARDS=Array.from({length:31},(_,i)=>{
+  const day=i+1;
+  if(day===1)return {coins:25000,label:'Праздничный старт'};
+  if(day===7)return {coins:100000,label:'Неделя майнинга'};
+  if(day===14)return {coins:250000,label:'Зимний джекпот'};
+  if(day===21)return {coins:600000,label:'Крипто-салют'};
+  if(day===31)return {coins:2500000,label:'Финальный подарок'};
+  return {coins:Math.round(12000+day*day*1500),label:day%5===0?'Большой подарок':'Праздничные монеты'};
+});
+function adventDay(now=Date.now()){
+  if(now<ADVENT_START||now>=ADVENT_END)return -1;
+  return Math.floor((now-ADVENT_START)/86400000);
+}
+function claimAdvent(day){
+  if(day!==adventDay()||s.advent.includes(day))return;
+  const prize=ADVENT_REWARDS[day];s.advent.push(day);s.money+=prize.coins;s.totalEarned+=prize.coins;
+  $('note').textContent='Новогодний подарок: +'+fmt(prize.coins)+' монет';buzz();save();render();
+}
+let adventRenderKey='';
+function renderAdvent(){
+  const box=$('advent'),day=adventDay(),key=day+':'+s.advent.join(',')+':'+(Date.now()<ADVENT_START);
+  if(key===adventRenderKey)return;adventRenderKey=key;
+  if(day<0){box.innerHTML=`<div class="advent-card advent-closed"><div class="advent-snow">${icon('star')}</div><strong>Новогодний адвент</strong><p>${Date.now()<ADVENT_START?'Старт 31 декабря 2026':'Событие завершено · календарь работал до 30 января 2027'}</p></div>`;return}
+  const claimed=s.advent.includes(day),reward=ADVENT_REWARDS[day],remaining=31-s.advent.length;
+  box.innerHTML=`<div class="advent-card"><div class="advent-top"><div><small>ЗИМНИЙ ПРАЗДНИЧНЫЙ ИВЕНТ</small><h3>Календарь подарков</h3></div><span class="advent-snow">${icon('star')}</span></div><p class="advent-sub">31 декабря — 30 января · забери подарок дня</p><div class="advent-progress"><i style="width:${s.advent.length/31*100}%"></i></div><small class="advent-count">Получено ${s.advent.length} из 31 · осталось ${remaining}</small><div class="advent-grid">${ADVENT_REWARDS.map((r,i)=>`<div class="advent-day ${s.advent.includes(i)?'claimed':i===day?'today':i>day?'future':'missed'}"><span>${s.advent.includes(i)?'✓':i===day?'✦':String(i+1).padStart(2,'0')}</span><small>${i===0?'31 дек':i<31?String(i)+' янв':''}</small></div>`).join('')}</div><div class="advent-prize"><span class="section-icon">${icon('gift')}</span><div><strong>${claimed?'Подарок уже получен':reward.label}</strong><small>${claimed?'Возвращайся завтра':'Сегодня в сундуке: '+fmt(reward.coins)+' монет'}</small></div><button ${claimed?'disabled':''} onclick="claimAdvent(${day})">${claimed?'Получено':'Забрать'}</button></div></div>`;
+}
 const QUESTS=[
   {id:'click',name:'Ручная смена',key:'totalClicks',goal:50,reward:500,icon:'tap'},
   {id:'buy',name:'Модернизация',key:'totalBuys',goal:3,reward:1000,icon:'chip'},
@@ -499,6 +529,7 @@ function questDay(){
   return s.quests;
 }
 function renderQuests(){
+  renderAdvent();
   const q=questDay();
   $('quest-streak').textContent='Ежедневные цели · обновление в полночь';
   for(const [list,container,daily] of [[QUESTS,'daily-quests',true],[ACH,'achievements',false]]){
@@ -661,8 +692,8 @@ $('reset').onclick=()=>{
     return;
   }
   if(caseSpinning)finishSpin?.();
-  const {day,streak,refs,bg}=s;
-  s={...fresh(),day,streak,refs,bg};armed=false;$('reset').textContent='Начать заново';$('note').textContent='';
+  const {day,streak,refs,bg,advent,paid,sol,gift,taken}=s;
+  s={...fresh(),day,streak,refs,bg,advent,paid,sol,gift,taken};armed=false;$('reset').textContent='Начать заново';$('note').textContent='';
   save();render();
 };
 
