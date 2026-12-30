@@ -141,6 +141,7 @@ nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-widt
 .case-hint{margin:0 4px 10px;font-size:12px}.case-roll{height:82px;position:relative;overflow:hidden;margin:12px -4px 5px;border:1px solid color-mix(in srgb,var(--case-color) 28%,transparent);border-radius:17px;background:#090a12;opacity:.65;transition:opacity .25s,box-shadow .25s}.case-roll.spinning{opacity:1;box-shadow:0 0 20px color-mix(in srgb,var(--case-color) 25%,transparent)}.roll-marker{position:absolute;z-index:2;left:50%;top:0;bottom:0;width:3px;background:var(--case-color);transform:translateX(-50%);box-shadow:0 0 12px var(--case-color)}.roll-marker:before,.roll-marker:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent}.roll-marker:before{top:0;border-top:9px solid var(--case-color)}.roll-marker:after{bottom:0;border-bottom:9px solid var(--case-color)}.roll-track{height:100%;display:flex;align-items:center;gap:8px;padding:0 8px;width:max-content;will-change:transform}.roll-item{width:104px;height:62px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff0a;color:var(--mute);transition:background .25s,box-shadow .25s,transform .25s}.roll-item i{display:grid;place-items:center;color:var(--case-color)}.roll-item .ico{width:21px;height:21px}.roll-item b{font-size:10px;white-space:nowrap}.roll-item.winner-landed{background:color-mix(in srgb,var(--case-color) 24%,#181520);color:white;box-shadow:inset 0 0 0 1px var(--case-color),0 0 17px color-mix(in srgb,var(--case-color) 45%,transparent);transform:scale(1.06)}.case-card{margin:10px 0;padding:13px;border:1px solid color-mix(in srgb,var(--case-color) 45%,transparent);border-radius:23px;background:linear-gradient(130deg,color-mix(in srgb,var(--case-color) 12%,transparent),#ffffff08);backdrop-filter:blur(16px);transition:transform .2s}.case-card:active{transform:scale(.985)}.case-card .section-icon{color:var(--case-color);background:color-mix(in srgb,var(--case-color) 18%,transparent)}.case-card details{margin:10px 0;color:var(--mute);font-size:12px}.case-card summary{cursor:pointer;color:var(--text);padding:4px 0}.case-card details p{display:flex;justify-content:space-between;padding:4px 6px}.case-card details b{color:var(--case-color)}.case-card>button{width:100%;padding:11px;border-radius:16px;background:color-mix(in srgb,var(--case-color) 20%,transparent);color:var(--case-color);font-weight:700}.case-card>button:disabled{opacity:.42}#case-result{display:flex;align-items:center;gap:12px;max-height:0;opacity:0;overflow:hidden;padding:0 13px;margin:0;border:1px solid transparent;border-radius:20px;transition:all .35s var(--spring)}#case-result.show{max-height:90px;opacity:1;padding:12px 13px;margin:10px 0;border-color:var(--outline);background:#ffffff0b;animation:case-pop .45s var(--spring)}#case-result strong,#case-result small{display:block}#case-result small{color:var(--mute);font-size:12px}@keyframes case-pop{from{transform:scale(.9) translateY(8px)}}
 #quest-streak{padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p);font-size:13px}.quest-card{padding:14px;margin:8px 0;border:1px solid var(--outline);border-radius:22px;background:#ffffff0a;backdrop-filter:blur(16px)}.quest-head{display:flex;align-items:center;gap:12px}.quest-head small{display:block;color:var(--mute)}.quest-track{height:7px;background:#0005;border-radius:99px;overflow:hidden;margin:12px 0}.quest-track i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .35s var(--ease)}.quest-card button{width:100%;padding:10px;border-radius:15px;background:color-mix(in srgb,var(--p) 20%,transparent);color:var(--p)}.quest-card button:disabled{opacity:.55}
 #admin-settings[hidden]{display:none!important}#reset{background:var(--glass);padding:12px 20px;border-radius:20px;text-decoration:none;color:var(--mute)}
+#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case-tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:1px solid color-mix(in srgb,var(--case-color) 48%,transparent);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--case-color) 15%,transparent),#ffffff08);transition:transform .2s}.case-tile:active{transform:scale(.96)}.case-tile .loot-art{width:78px;height:78px}.case-tile strong{font-size:14px}.case-tile small,.case-enter{font-size:11px;color:var(--mute)}.case-enter{color:var(--case-color)}.loot-art{width:48px;height:48px;flex:none;filter:drop-shadow(0 3px 5px #0005)}#case-page[hidden],#shop-home[hidden]{display:none!important}.case-back,.case-actions button{padding:11px 14px;border-radius:16px;background:var(--glass);color:var(--p);border:1px solid var(--outline)}.case-hero{text-align:center;padding:16px;margin:12px 0;border-radius:26px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--case-color) 22%,transparent),transparent 75%)}.case-hero .loot-art{width:100px;height:100px}.case-hero p,.case-prize small{color:var(--mute)}.case-actions{display:flex;gap:8px}.case-actions button{flex:1}.case-actions button:disabled{opacity:.45}.case-prize{display:none;align-items:center;gap:12px;margin:12px 0;padding:12px;border-radius:20px;background:#ffffff10}.case-prize.show{display:flex;animation:case-pop .45s var(--spring)}.case-prize small{display:block}.loot-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #ffffff14}.loot-row b{margin-left:auto;color:var(--case-color)}.roll-item .loot-art{width:36px;height:36px}.roll-item{height:70px}.roll-item b{font-size:9px}#luck-scope,#luck-user,#luck-value{width:100%;padding:10px;margin:5px 0;border:1px solid var(--outline);border-radius:12px;background:var(--glass);color:var(--text);font:inherit}#luck-apply{padding:10px;border-radius:12px;color:var(--p)}
 #tree-board{height:min(68vh,560px);min-height:430px;position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:26px;background:radial-gradient(ellipse at center,#25233a99,#11111b 78%);touch-action:pan-y}.map-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.map-links line{stroke:#66617455;stroke-width:.35;stroke-dasharray:1.2 1.4;vector-effect:non-scaling-stroke;transition:stroke .3s,stroke-width .3s}.map-links line.open{stroke:color-mix(in srgb,var(--p) 45%,#514a66);stroke-dasharray:none}.map-links line.lit{stroke:#57e6a1;stroke-width:1;stroke-dasharray:none;filter:drop-shadow(0 0 3px #57e6a1)}.map-node{position:absolute;z-index:1;transform:translate(-50%,-50%);width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:visible;background:none;color:#b9b4c6}.map-orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff,#d7d4e4 72%);color:#403b50;border:3px solid #817a98;box-shadow:0 0 0 3px #151421,0 0 14px #cfc7ff22;transition:transform .25s,box-shadow .25s,border-color .25s}.map-orb .ico{width:23px;height:23px}.map-node.available .map-orb{border-color:var(--p);box-shadow:0 0 0 3px #151421,0 0 19px color-mix(in srgb,var(--p) 62%,transparent)}.map-node.owned .map-orb{border-color:#4fe19b;color:#147d56;box-shadow:0 0 0 3px #151421,0 0 18px #4fe19b55}.map-node.locked{opacity:.52;filter:saturate(.6)}.map-node.selected .map-orb{transform:scale(1.13);box-shadow:0 0 0 4px var(--p),0 0 26px color-mix(in srgb,var(--p) 70%,transparent)}.map-label{font-size:10px;text-shadow:0 1px 5px #000;text-align:center;max-width:92px;line-height:1.15}.map-node.available .map-label,.map-node.owned .map-label{color:var(--p)}#tree-detail{margin-top:14px;padding:14px;border:1px solid var(--outline);border-radius:24px;background:#ffffff0b;backdrop-filter:blur(16px)}.detail-heading{display:flex;align-items:center;gap:12px}.detail-heading strong{font-size:16px}.detail-heading p{font-size:13px;color:var(--mute)}.tree-buy{display:block;width:100%;margin-top:14px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--p) 22%,#25212e);color:var(--p)}.tree-buy:disabled{opacity:.55}@media(max-width:380px){.map-node{width:65px}.map-orb{width:42px;height:42px}.map-label{font-size:9px}}
 .theme-wave{position:fixed;z-index:20;pointer-events:none;border-radius:50%;width:24px;height:24px;transform:translate(-50%,-50%) scale(0);animation:theme-wave .75s var(--ease) forwards;mix-blend-mode:screen}@keyframes theme-wave{0%{transform:translate(-50%,-50%) scale(0);opacity:.85}65%{opacity:.32}100%{transform:translate(-50%,-50%) scale(var(--reach));opacity:0}}
 button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden]{display:none!important}
@@ -153,7 +154,7 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden
 <header><h1 id="money">0</h1><p class="sub"><span id="rate">0</span> монет/с, за клик <span id="power">1</span></p><div id="bar"><i id="fill"></i></div><p class="sub" id="goal"></p></header>
 <p id="note"></p>
 <section class="on" id="t-farm"><div id="market-event" aria-live="off"><span class="section-icon" id="event-icon"></span><div><strong id="event-name"></strong><small id="event-info"></small></div><b id="event-time"></b></div><div class="float"><button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button></div><div id="bonus"></div><h2>Перерождение</h2><div id="rebirth"></div></section>
-<section id="t-shop"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div><h2>Кейсы</h2><p class="sub case-hint">Случайные награды за монеты · шанс указан в каждом кейсе</p><div id="cases"></div><div id="case-result" role="status" aria-live="polite"></div></section>
+<section id="t-shop"><div id="shop-home"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div><h2>Кейсы</h2><p class="sub case-hint">Выбери контейнер и проверь его содержимое</p><div id="cases"></div></div><div id="case-page" hidden></div></section>
 <section id="t-tree"><div class="section-title"><span class="section-icon" data-icon="branch"></span><div><h3>Развитие</h3><p>Выберите путь развития фермы</p></div></div><div id="tree-board" aria-label="Карта улучшений"></div><aside id="tree-detail" hidden></aside></section>
 <section id="t-quests"><div class="section-title"><span class="section-icon" data-icon="star"></span><div><h3>Задания</h3><p>Цели обновляются каждый день</p></div></div><div id="quest-streak"></div><h2>Сегодня</h2><div id="daily-quests"></div><h2>Достижения</h2><div id="achievements"></div></section>
 <section id="t-more"><div class="section-title"><span class="section-icon" data-icon="settings"></span><div><h3>Настройки</h3><p>Персонализация фермы</p></div></div><h2>Цветовая тема</h2><div id="bgs"></div><div id="admin-settings" hidden><h2>Администрирование</h2><label for="amount">Количество для выдачи</label><input id="amount" type="number" min="1" value="1000" inputmode="numeric" style="width:100%;padding:14px;border-radius:16px;border:0;background:var(--s3);color:var(--text);font:inherit;margin-bottom:8px"><div id="admin"></div></div><h2>Данные</h2><button id="reset">Начать заново</button></section>
@@ -326,7 +327,7 @@ function fill(b,name,info,cost){
   const [n,c]=b.querySelectorAll('b');
   n.textContent=name;c.textContent=fmt(cost);
   b.querySelector('small').textContent=info;
-  b.disabled=s.money<cost;
+  b.disabled=s.money<cost||caseSpinning;
 }
 // ежедневный бонус: серия до 7 дней
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
@@ -383,6 +384,16 @@ function grant(change){
 }
 function openAdmin(){
   isAdmin=true;$('admin-settings').hidden=false;
+  if(!$('luck-apply'))$('admin-settings').insertAdjacentHTML('beforeend','<h2>Удача кейсов</h2><p class="sub">Множитель шансa редких наград. Глобальный эффект работает только в этом браузере; для игроков нужен сервер бота.</p><label for="luck-scope">Кому применить</label><select id="luck-scope"><option value="self">Мне (это устройство)</option><option value="all">Всем (демо, локально)</option><option value="user">Игроку по Telegram ID (нужен backend)</option></select><input id="luck-user" placeholder="Telegram ID игрока" inputmode="numeric"><label for="luck-value">Множитель редких наград (1–5)</label><input id="luck-value" type="number" min="1" max="5" step="0.1" value="1"><button id="luck-apply" class="item">Применить удачу кейсов</button>');
+  $('luck-apply').onclick=()=>{
+    const scope=$('luck-scope').value,target=$('luck-user').value.trim(),value=Math.min(5,Math.max(1,Number($('luck-value').value)||1));
+    if(scope==='user'&&!/^\\d{5,20}$/.test(target)){$('note').textContent='Укажи корректный Telegram ID';return}
+    if(scope==='user'){$('note').textContent='Для настройки другому игроку нужен сервер бота; локально изменение не применено';return}
+    const key='miningCaseLuck:'+ (scope==='all'?'all':'self');
+    localStorage.setItem(key,String(value));caseLuck=value;
+    $('note').textContent='Множитель редких наград: ×'+value+(scope==='all'?' (только этот браузер)':'');render();
+  };
+  const stored=Number(localStorage.getItem('miningCaseLuck:self'))||1,global=Number(localStorage.getItem('miningCaseLuck:all'))||1;caseLuck=Math.max(stored,global);$('luck-value').value=caseLuck;
   const add=(name,info,change)=>{
     const b=button('admin',()=>grant(change)),[n,c]=b.querySelectorAll('b');
     n.textContent=name;c.textContent='+';b.querySelector('small').textContent=info;
@@ -518,45 +529,79 @@ const CASES=[
  {name:'Квантовый контейнер',price:25000,icon:'diamond',color:'#c29aff',loot:[{name:'Монеты',coins:30000,weight:50},{name:'Монеты',coins:65000,weight:32},{name:'Монеты',coins:180000,weight:13},{name:'ASIC-майнер',gear:3,weight:5}]},
  {name:'Космическое ядро',price:250000,icon:'star',color:'#ffd166',loot:[{name:'Монеты',coins:300000,weight:50},{name:'Монеты',coins:650000,weight:32},{name:'Монеты',coins:1800000,weight:13},{name:'Дата-центр',gear:4,weight:5}]}
 ];
-let caseTimer,caseSpinTimer,caseSpinning=false;
+let caseTimer,caseSpinTimer,caseSpinning=false,caseLuck=1,activeCase=-1,finishSpin=null;
+// Цветные предметные иллюстрации для карточек и ленты.
+function lootArt(item,color='#ffd166'){
+  const kind=Number.isInteger(item.gear)?'gear':'coin';
+  const shape=kind==='coin'?'<ellipse cx="32" cy="40" rx="20" ry="15" fill="#9c591c"/><ellipse cx="32" cy="34" rx="20" ry="15" fill="url(#metal)" stroke="#ffe5a1" stroke-width="2"/><ellipse cx="32" cy="34" rx="14" ry="10" fill="none" stroke="#fff0b5"/><path d="M29 26v16m0-15h6a4 4 0 0 1 0 8h-6m0 0h7a4 4 0 0 1 0 7h-7" fill="none" stroke="#875019" stroke-width="2.5"/>':'<path d="M9 21l41-7 6 26-41 8z" fill="#253d4d" stroke="#99e9df" stroke-width="2"/><path d="M17 47l3 6 28-5-2-6" fill="#d9ad57"/><circle cx="33" cy="31" r="11" fill="url(#metal)" stroke="#b5fff2" stroke-width="2"/><path d="M33 21l4 9-4 2-4-8m12 7-9 5-2-4 8-5m-8 15-3-10 4-1 4 8m-14-10 10-2 1 4-9 4" fill="#376b77"/>';
+  return `<svg class="loot-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#fff5bb"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="#a66427"/></linearGradient></defs>${shape}<path d="M11 13v8m-4-4h8M51 7v6m-3-3h6" stroke="#fff5cf" stroke-width="1.5"/></svg>`;
+}
+function caseArt(c){
+  return `<svg class="loot-art case-art" viewBox="0 0 96 80" aria-hidden="true"><defs><linearGradient id="case-metal" x2=".8" y2="1"><stop stop-color="#eef6ff"/><stop offset=".35" stop-color="${c.color}"/><stop offset="1" stop-color="#222034"/></linearGradient></defs><path d="M12 29 28 16h43l14 13v31L70 70H25L12 59z" fill="#252339" stroke="${c.color}" stroke-width="2"/><path d="M12 29h73L71 16H28z" fill="url(#case-metal)"/><path d="M12 32h73v26L70 67H25L12 58z" fill="url(#case-metal)"/><path d="M23 34v27m48-27v27M15 43h67" stroke="#151627" stroke-width="5"/><rect x="39" y="36" width="18" height="19" rx="4" fill="#242137" stroke="#fff2bb" stroke-width="2"/><path d="m48 39 5 7-5 6-5-6z" fill="${c.color}"/><path d="M30 21h37M17 27h62" stroke="#ffffff99" stroke-width="2"/></svg>`;
+}
+function caseWeights(c){
+  const weights=c.loot.map((p,i)=>p.weight*(i===c.loot.length-1?caseLuck:1)),sum=weights.reduce((a,b)=>a+b,0);
+  return weights.map(w=>w/sum*100);
+}
+function caseRoute(index){
+  if(caseSpinning&&finishSpin)finishSpin();
+  if(index<0)history.replaceState(null,'','#shop');
+  activeCase=index;$('shop-home').hidden=index>=0;$('case-page').hidden=index<0;
+  if(index>=0){
+    const c=CASES[index],page=$('case-page');page.style.setProperty('--case-color',c.color);
+    page.innerHTML=`<button class="case-back">← Все кейсы</button><div class="case-hero">${caseArt(c)}<h3>${c.name}</h3><p>Цена: ${fmt(c.price)} монет</p></div><div class="case-roll"><span class="roll-marker"></span><div class="roll-track"></div></div><div class="case-actions"><button class="case-open">Открыть · ${fmt(c.price)}</button><button class="case-skip" disabled>Пропустить</button></div><div class="case-prize" role="status"></div><h2>Содержимое и шансы</h2><div class="case-loot"></div>`;
+    page.querySelector('.case-back').onclick=()=>{location.hash='shop';caseRoute(-1)};
+    if(location.hash!=='#case-'+index)history.replaceState(null,'','#case-'+index);
+    page.querySelector('.case-open').onclick=()=>openCase(index);
+    page.querySelector('.case-skip').onclick=()=>finishSpin?.();
+    refreshCaseLoot();
+  }
+  renderCases();scrollTo(0,0);
+}
+function refreshCaseLoot(){
+  if(activeCase<0)return;
+  const c=CASES[activeCase],weights=caseWeights(c);
+  $('case-page').querySelector('.case-loot').innerHTML=c.loot.map((p,i)=>`<div class="loot-row">${lootArt(p,c.color)}<strong>${p.coins?fmt(p.coins)+' монет':p.name}</strong><b>${weights[i].toFixed(2)}%</b></div>`).join('');
+}
 function openCase(index){
   const c=CASES[index];tick();if(caseSpinning||s.money<c.price)return;
-  const card=$('cases').children[index],rollBox=card.querySelector('.case-roll'),track=card.querySelector('.roll-track'),open=card.querySelector('button');
-  s.money-=c.price;s.totalBuys++;caseSpinning=true;open.disabled=true;rollBox.classList.add('spinning');
-  let roll=Math.random()*100,prize=c.loot[c.loot.length-1];
-  for(const item of c.loot){roll-=item.weight;if(roll<0){prize=item;break}}
-  const prizeName=prize.coins?fmt(prize.coins)+' монет':prize.name;
-  const pool=[...c.loot,...c.loot,...c.loot,...c.loot];
-  const winningIndex=c.loot.length*3+c.loot.indexOf(prize);
-  pool.splice(winningIndex,0,prize);
-  track.innerHTML=pool.map((item,i)=>`<span class="roll-item ${i===winningIndex?'winner':''}"><i>${icon(item.coins?'coin':'chip')}</i><b>${item.coins?fmt(item.coins)+' монет':item.name}</b></span>`).join('');
+  if(activeCase!==index){activeCase=index;caseRoute(index)}
+  const page=$('case-page'),rollBox=page.querySelector('.case-roll'),track=page.querySelector('.roll-track');
+  s.money-=c.price;s.totalBuys++;caseSpinning=true;page.querySelector('.case-open').disabled=true;page.querySelector('.case-skip').disabled=false;rollBox.classList.add('spinning');
+  const weights=caseWeights(c);let roll=Math.random()*100,prize=c.loot[c.loot.length-1];
+  for(let i=0;i<c.loot.length;i++){roll-=weights[i];if(roll<0){prize=c.loot[i];break}}
+  const pool=Array.from({length:28},(_,i)=>c.loot[i%c.loot.length]);
+  const winningIndex=25, winnerItem=prize;
+  pool[winningIndex]=winnerItem;
+  track.innerHTML=pool.map((item,i)=>`<span class="roll-item ${i===winningIndex?'winner':''}">${lootArt(item,c.color)}<b>${item.coins?fmt(item.coins)+' монет':item.name}</b></span>`).join('');
   const winner=track.children[winningIndex];
-  // Сохраняем награду сразу: закрытие приложения во время прокрутки её не потеряет.
   if(prize.coins)s.money+=prize.coins;else if(Number.isInteger(prize.gear))s.gear[prize.gear]++;
-  save();render();
+  save();render();refreshCaseLoot();
   track.style.transition='none';track.style.transform='translateX(0)';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const center=rollBox.clientWidth/2;
-    const distance=winner.offsetLeft+winner.offsetWidth/2-center;
+    const distance=winner.offsetLeft+winner.offsetWidth/2-rollBox.clientWidth/2+(Math.random()-.5)*8;
     track.style.transition='transform 5.2s cubic-bezier(.08,.72,.12,1)';track.style.transform=`translateX(-${distance}px)`;
   }));
-  buzz();
-  const result=$('case-result');clearTimeout(caseTimer);result.className='';
+  const prizeBox=page.querySelector('.case-prize');prizeBox.classList.remove('show');
   clearTimeout(caseSpinTimer);
-  caseSpinTimer=setTimeout(()=>{
-    caseSpinning=false;rollBox.classList.remove('spinning');winner.classList.add('winner-landed');render();save();buzz();
-    result.className='show';result.innerHTML=`<span class="section-icon" style="color:${c.color}">${icon(prize.coins?'coin':'chip')}</span><div><strong>${prize.coins?'+'+fmt(prize.coins)+' монет':prize.name}</strong><small>${c.name} · награда получена</small></div>`;
-    caseTimer=setTimeout(()=>{result.className='';result.innerHTML=''},4500);
-  },5400);
+  finishSpin=()=>{
+    if(!caseSpinning)return;
+    clearTimeout(caseSpinTimer);caseSpinning=false;finishSpin=null;
+    track.style.transition='transform .22s ease-out';winner.classList.add('winner-landed');rollBox.classList.remove('spinning');
+    page.querySelector('.case-skip').disabled=true;page.querySelector('.case-open').disabled=s.money<c.price;
+    prizeBox.innerHTML=`${lootArt(prize,c.color)}<div><strong>${prize.coins?'+'+fmt(prize.coins)+' монет':prize.name}</strong><small>Награда получена</small></div>`;prizeBox.classList.add('show');save();render();buzz();
+  };
+  caseSpinTimer=setTimeout(()=>finishSpin?.(),5400);buzz();
 }
 function renderCases(){
   const box=$('cases');
   if(!box.children.length)CASES.forEach((c,i)=>{
-    const card=document.createElement('div');card.className='case-card';card.style.setProperty('--case-color',c.color);
-    card.innerHTML=`<div class="quest-head"><span class="section-icon">${icon(c.icon)}</span><div><strong>${c.name}</strong><small>Цена: ${fmt(c.price)} монет</small></div></div><div class="case-roll" aria-live="off"><span class="roll-marker"></span><div class="roll-track"></div></div><details><summary>Награды и шансы</summary>${c.loot.map(p=>`<p>${p.coins?fmt(p.coins)+' монет':p.name} <b>${p.weight}%</b></p>`).join('')}</details><button>Открыть · ${fmt(c.price)}</button>`;
-    card.querySelector('button').onclick=()=>openCase(i);box.append(card);
+    const card=document.createElement('button');card.className='case-tile';card.style.setProperty('--case-color',c.color);
+    card.innerHTML=`${caseArt(c)}<strong>${c.name}</strong><small>${fmt(c.price)} монет</small><span class="case-enter">Открыть кейс →</span>`;
+    card.onclick=()=>caseRoute(i);box.append(card);
   });
-  [...box.children].forEach((card,i)=>card.querySelector('button').disabled=caseSpinning||s.money<CASES[i].price);
+  [...box.children].forEach(card=>card.disabled=caseSpinning);
+  if(activeCase>=0&&$('case-page')&&!$('case-page').hidden){$('case-page').querySelector('.case-open').disabled=caseSpinning||s.money<CASES[activeCase].price}
 }
 function render(){
   renderCases();
@@ -615,6 +660,7 @@ $('reset').onclick=()=>{
     setTimeout(()=>{armed=false;$('reset').textContent='Начать заново'},3000);
     return;
   }
+  if(caseSpinning)finishSpin?.();
   const {day,streak,refs,bg}=s;
   s={...fresh(),day,streak,refs,bg};armed=false;$('reset').textContent='Начать заново';$('note').textContent='';
   save();render();
@@ -638,6 +684,7 @@ assignIcons(shop,cardIcons);assignIcons(ups,['tap','bolt']);assignIcons(coins,['
 $('coin').innerHTML=icon('coin');
 $('settings-toggle').innerHTML=icon('settings');
 $('settings-toggle').onclick=()=>switchTab('more');
+if(location.hash.startsWith('#case-')){const index=Number(location.hash.slice(6));if(Number.isInteger(index)&&CASES[index]){switchTab('shop');caseRoute(index)}}
 window.Telegram?.WebApp?.ready();
 window.Telegram?.WebApp?.expand();
 // При загрузке старое сохранение считается офлайн-доходом.
@@ -663,6 +710,9 @@ const tabs=document.querySelectorAll('nav button');
 function switchTab(name){
   tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===name));
   document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='t-'+name));
+  if(name!=='shop'&&caseSpinning)finishSpin?.();
+  if(name==='shop'&&location.hash.startsWith('#case-'))caseRoute(Number(location.hash.slice(6)));
+  else if(name==='shop'&&activeCase>=0)caseRoute(-1);
   scrollTo({top:0,behavior:'smooth'});
 }
 tabs.forEach(t=>t.onclick=()=>switchTab(t.dataset.t));
