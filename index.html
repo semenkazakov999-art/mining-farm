@@ -213,12 +213,16 @@ const upCost=i=>Math.ceil(UPS[i][2]*UPS[i][3]**s.ups[i]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Сохранение недоступно в этом браузере'}};
 const buzz=()=>window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
 
-function tick(){
-  const now=Date.now(),dt=Math.min(Math.max(now-s.t,0)/1000,8*3600);
+// В фоне доход не начисляется по таймеру. При возвращении он считается
+// один раз за время отсутствия, по ставке 10% от обычной (до 8 часов).
+let awayAt=null;
+function tick(offline=false){
+  if(awayAt!==null)return;
+  const now=Date.now(),dt=Math.max(now-s.t,0)/1000;
   s.t=now;
-  const gain=rate()*dt;
+  const gain=rate()*(offline?Math.min(dt,8*3600)*0.1:dt);
   s.money+=gain;
-  if(dt>60&&gain>=1)$('note').textContent='Пока вас не было, ферма добыла '+fmt(gain);
+  if(offline&&dt>5&&gain>=1)$('note').textContent='Пока вас не было, ферма добыла '+fmt(gain)+' (10% дохода)';
 }
 
 function button(box,onClick){
@@ -453,11 +457,22 @@ $('settings-toggle').innerHTML=icon('settings');
 $('settings-toggle').onclick=()=>switchTab('more');
 window.Telegram?.WebApp?.ready();
 window.Telegram?.WebApp?.expand();
-tick();claimRefs();claimPaid();render();save();
-setInterval(()=>{tick();render()},200);
-setInterval(save,2000);
-addEventListener('pagehide',()=>{tick();save()});
-document.addEventListener('visibilitychange',()=>{tick();save()});
+// При загрузке старое сохранение считается офлайн-доходом.
+tick(true);claimRefs();claimPaid();render();save();
+function pause(){
+  if(awayAt!==null)return;
+  tick();awayAt=Date.now();s.t=awayAt;save();
+}
+function resume(){
+  if(awayAt===null)return;
+  awayAt=null;tick(true);render();save();
+}
+if(document.hidden)pause();
+setInterval(()=>{if(!document.hidden&&awayAt===null){tick();render()}},200);
+setInterval(()=>{if(!document.hidden&&awayAt===null)save()},2000);
+addEventListener('pagehide',pause);
+addEventListener('pageshow',()=>{if(!document.hidden)resume()});
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
 </script>
 <script>
 // Две вкладки: ферма и общий магазин. Настройки открываются кнопкой в шапке.
