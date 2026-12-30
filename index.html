@@ -138,6 +138,7 @@ header{margin-top:12px;border-radius:32px;padding:19px}h1{color:var(--p);text-sh
 nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;padding:7px;border-radius:28px!important;display:flex;gap:8px}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;font-size:12px;border-radius:20px;transition:background .3s}nav button span{display:grid;place-items:center;height:32px;width:56px;margin:0;border-radius:18px}nav .on span{width:62px;background:color-mix(in srgb,var(--p) 25%,transparent);color:var(--p)}nav .on{color:var(--text)}
 #bgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;align-items:center;gap:9px;text-align:left;border-radius:20px;padding:13px 10px;color:var(--text)!important;transition:transform .3s var(--spring)}.chip .swatch{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:var(--swatch);color:#15131a}.chip.on{border-color:var(--p)!important;box-shadow:inset 0 0 0 1px var(--p)!important}.chip:active{transform:scale(.94)}
 #admin-settings[hidden]{display:none!important}#reset{background:var(--glass);padding:12px 20px;border-radius:20px;text-decoration:none;color:var(--mute)}
+#tree-board{position:relative;padding:8px 0 30px;overflow:hidden}.tree-level{display:flex;justify-content:center;align-items:stretch;gap:9px;position:relative;z-index:1}.tree-connector{text-align:center;height:25px;color:color-mix(in srgb,var(--p) 70%,transparent);font:700 24px/20px monospace;letter-spacing:7px}.tree-node{width:clamp(76px,23vw,104px);min-height:112px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--text);background:#151321;border:2px solid #39334e;border-radius:4px;box-shadow:inset 0 0 0 2px #0c0a14,0 5px 0 #0b0910;transition:transform .2s var(--spring),border-color .2s,filter .2s}.tree-node .tree-pixel{width:34px;height:34px;display:grid;place-items:center;color:#6b6384;background:#252039;border-radius:2px}.tree-node .ico{width:20px;height:20px}.tree-node strong{font-size:10px;line-height:1.1;text-align:center}.tree-node small{font-size:9px;line-height:1.15;color:var(--mute);min-height:22px;text-align:center}.tree-node>b{font-size:10px;color:var(--p);margin-top:auto}.tree-node.available{border-color:var(--p);box-shadow:inset 0 0 0 2px #2a2110,0 0 18px color-mix(in srgb,var(--p) 26%,transparent),0 5px 0 #0b0910}.tree-node.available .tree-pixel{color:var(--p);background:color-mix(in srgb,var(--p) 18%,transparent)}.tree-node.owned{border-color:#63e6a6;filter:saturate(1.1)}.tree-node.owned .tree-pixel{color:#63e6a6;background:#173d32}.tree-node.locked{opacity:.43;filter:grayscale(.5)}.tree-node:active:not(:disabled){transform:translateY(4px);box-shadow:inset 0 0 0 2px #2a2110,0 1px 0 #0b0910}@media(max-width:350px){.tree-level{gap:4px}.tree-node{width:73px;padding:6px 3px}}
 .theme-wave{position:fixed;z-index:20;pointer-events:none;border-radius:50%;width:24px;height:24px;transform:translate(-50%,-50%) scale(0);animation:theme-wave .75s var(--ease) forwards;mix-blend-mode:screen}@keyframes theme-wave{0%{transform:translate(-50%,-50%) scale(0);opacity:.85}65%{opacity:.32}100%{transform:translate(-50%,-50%) scale(var(--reach));opacity:0}}
 button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.float:before,.float:after,.theme-wave{animation:none!important}.theme-wave{display:none}}
@@ -150,9 +151,10 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden
 <p id="note"></p>
 <section class="on" id="t-farm"><div class="float"><button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button></div><div id="bonus"></div><h2>Перерождение</h2><div id="rebirth"></div></section>
 <section id="t-shop"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div></section>
+<section id="t-tree"><div class="section-title"><span class="section-icon" data-icon="branch"></span><div><h3>Развитие</h3><p>Выберите путь развития фермы</p></div></div><div id="tree-board"></div></section>
 <section id="t-more"><div class="section-title"><span class="section-icon" data-icon="settings"></span><div><h3>Настройки</h3><p>Персонализация фермы</p></div></div><h2>Цветовая тема</h2><div id="bgs"></div><div id="admin-settings" hidden><h2>Администрирование</h2><label for="amount">Количество для выдачи</label><input id="amount" type="number" min="1" value="1000" inputmode="numeric" style="width:100%;padding:14px;border-radius:16px;border:0;background:var(--s3);color:var(--text);font:inherit;margin-bottom:8px"><div id="admin"></div></div><h2>Данные</h2><button id="reset">Начать заново</button></section>
 </main>
-<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button></nav>
+<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button></nav>
 <script>
 // Original line icons, drawn for this interface.
 const ART={
@@ -175,10 +177,18 @@ const ART={
  refresh:'<path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/>'
 };
 const icon=name=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ART[name]||ART.coin}</svg>`;
+ART.branch='<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/>';
 const KEY='miningFarm1';
 const GEAR=[['Старый ноутбук',15,.5],['Видеокарта',100,4],['Ферма из 8 карт',1100,30],['ASIC-майнер',12000,200],['Дата-центр',130000,1400]];
 const UPS=[['Мощный клик','Клик даёт вдвое больше',50,5],['Разгон','Вся ферма +25%',500,4]];
-const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,t:Date.now()});
+// Ветка развития: пиксельное дерево из ярусов, новые узлы требуют связи снизу.
+const BRANCH=[
+ [{id:'root',name:'Искра',cost:250,desc:'Клик +1',effect:'tap'}],
+ [{id:'tap',name:'Ручная добыча',cost:1200,desc:'Сила клика ×1.25',effect:'tap25'},{id:'idle',name:'Автомайнинг',cost:1200,desc:'Доход фермы ×1.2',effect:'idle20'}],
+ [{id:'tap2',name:'Перегрузка',cost:7000,desc:'Сила клика ×1.4',effect:'tap40'},{id:'mix',name:'Оптимизация',cost:7000,desc:'Клик и доход ×1.15',effect:'both15'},{id:'idle2',name:'Солнечная сеть',cost:7000,desc:'Доход фермы ×1.4',effect:'idle40'}],
+ [{id:'tap3',name:'Квантовый импульс',cost:40000,desc:'Сила клика ×1.8',effect:'tap80'},{id:'mix2',name:'Синергия',cost:40000,desc:'Клик и доход ×1.5',effect:'both50'},{id:'idle3',name:'Мегасеть',cost:40000,desc:'Доход фермы ×1.8',effect:'idle80'},{id:'all',name:'Ядро фермы',cost:100000,desc:'Клик и доход ×2',effect:'both100'}]
+];
+const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],t:Date.now()});
 // название, значок, цена, множитель клика
 const COINS=[['Bitcoin','₿',0,1],['Ethereum','Ξ',1000,3],['Litecoin','Ł',20000,8],['Dogecoin','Ð',250000,20],['Toncoin','TON',3000000,50]];
 const $=id=>document.getElementById(id);
@@ -197,6 +207,7 @@ try{
     s.bg=Math.min(Math.floor(num(d.bg)),3);
     s.reb=Math.floor(num(d.reb));
     s.gift=num(d.gift);s.taken=num(d.taken);
+    s.nodes=Array.isArray(d.nodes)?d.nodes.filter(id=>BRANCH.flat().some(node=>node.id===id)):[];
     s.t=num(d.t)||Date.now();
   }
 }catch(e){}
@@ -206,8 +217,10 @@ const fmt=n=>{
   while(n>=1000&&i<u.length-1){n/=1000;i++}
   return (i?n.toFixed(2):Math.floor(n))+u[i];
 };
-const rate=()=>GEAR.reduce((a,g,i)=>a+g[2]*s.gear[i],0)*(1+.25*s.ups[1])*(1+s.reb);
-const power=()=>(2**s.ups[0]*(1+s.reb)+Math.floor(rate()*.05))*COINS[s.coin][3]*(s.sol?2:1);
+const effects={tap:[1,0],tap25:[1.25,0],idle20:[0,1.2],tap40:[1.4,0],both15:[1.15,1.15],idle40:[0,1.4],tap80:[1.8,0],both50:[1.5,1.5],idle80:[0,1.8],both100:[2,2]};
+const multiplier=kind=>s.nodes.reduce((m,id)=>{const node=BRANCH.flat().find(n=>n.id===id);return m*(node?(effects[node.effect][kind]||1):1)},1);
+const rate=()=>GEAR.reduce((a,g,i)=>a+g[2]*s.gear[i],0)*(1+.25*s.ups[1])*(1+s.reb)*multiplier(1);
+const power=()=>((2**s.ups[0]*(1+s.reb)+Math.floor(rate()*.05))*COINS[s.coin][3]*(s.sol?2:1))*multiplier(0)+Number(s.nodes.includes('root'));
 const gearCost=i=>Math.ceil(GEAR[i][1]*1.15**s.gear[i]);
 const upCost=i=>Math.ceil(UPS[i][2]*UPS[i][3]**s.ups[i]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Сохранение недоступно в этом браузере'}};
@@ -344,6 +357,7 @@ function openAdmin(){
   GEAR.forEach((g,i)=>add(g[0],'Добавить штук (до 1000)',n=>s.gear[i]=cap(s.gear[i]+n,1000)));
   UPS.forEach((u,i)=>add(u[0],'Добавить уровней (до 40)',n=>s.ups[i]=cap(s.ups[i]+n,40)));
   add('Перерождения','Добавить (до 1000)',n=>s.reb=cap(s.reb+n,1000));
+  add('Все узлы развития','Открыть всю ветку',()=>{s.nodes=BRANCH.flat().map(node=>node.id)});
   add('Все криптовалюты','Открыть все и Solana',()=>{s.coin=COINS.length-1;s.sol=1});
   render();
 }
@@ -372,13 +386,41 @@ const rebBtn=button('rebirth',()=>{
     setTimeout(()=>{sure=false;render()},3000);
     return;
   }
-  const {day,streak,refs,bg,paid,sol,reb,gift,taken}=s;
-  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,reb:reb+1};
+  const {day,streak,refs,bg,paid,sol,reb,gift,taken,nodes}=s;
+  s={...fresh(),day,streak,refs,bg,paid,sol,gift,taken,nodes,reb:reb+1};
   sure=false;won=[];gaps=[];
   $('note').textContent='Перерождение '+s.reb+': доход теперь ×'+(1+s.reb);
   buzz();render();save();
 });
+function treeCanBuy(node,level){
+  if(s.nodes.includes(node.id))return false;
+  if(level===0)return true;
+  const previous=BRANCH[level-1];
+  const index=BRANCH[level].findIndex(n=>n.id===node.id);
+  return previous.some((parent,i)=>Math.abs(i-index)<=1&&s.nodes.includes(parent.id));
+}
+function treeBuy(node,level){
+  tick();
+  if(!treeCanBuy(node,level)||s.money<node.cost)return;
+  s.money-=node.cost;s.nodes.push(node.id);buzz();render();save();
+  $('note').textContent='Открыто: '+node.name;
+}
+function renderTree(){
+  const board=$('tree-board');board.innerHTML='';
+  BRANCH.forEach((row,level)=>{
+    const line=document.createElement('div');line.className='tree-level';
+    row.forEach(node=>{
+      const active=s.nodes.includes(node.id),available=treeCanBuy(node,level),b=document.createElement('button');
+      b.className='tree-node '+(active?'owned ':'')+(available?'available':'locked');
+      b.innerHTML=`<span class="tree-pixel">${icon(active?'diamond':'chip')}</span><strong>${node.name}</strong><small>${node.desc}</small><b>${active?'✓':fmt(node.cost)}</b>`;
+      b.disabled=active||!available||s.money<node.cost;b.onclick=()=>treeBuy(node,level);line.append(b);
+    });
+    board.append(line);
+    if(level<BRANCH.length-1){const connector=document.createElement('div');connector.className='tree-connector';connector.innerHTML='⋮';board.append(connector)}
+  });
+}
 function render(){
+  renderTree();
   const part=Math.min(s.money/rebCost(),1);
   if($('fill').style)$('fill').style.width=part*100+'%';
   $('goal').textContent=part<1?'До перерождения '+Math.floor(part*100)+'%':'Можно переродиться!';
