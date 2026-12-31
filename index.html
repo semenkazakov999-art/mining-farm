@@ -148,6 +148,10 @@ nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-widt
 button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.float:before,.float:after,.theme-wave{animation:none!important}.theme-wave{display:none}}
 </style>
+<style>
+/* Arcade: luminous glass, readable controls and compact mobile layouts */
+#games-home{display:grid;gap:12px}.mode-tile{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #ffffff24;border-radius:24px;background:linear-gradient(125deg,#5c69cc33,#161923cc);cursor:pointer;transition:transform .2s}.mode-tile:active{transform:scale(.97)}.mode-tile>div{flex:1}.mode-tile small,.mode-note,.mode-card p,.mode-card small{display:block;color:var(--mute);font-size:13px}.mode-tile b{font-size:12px;color:var(--p)}.roulette-tile{background:linear-gradient(125deg,#db465b33,#161923cc)}.flip-tile{background:linear-gradient(125deg,#e7bd5833,#161923cc)}.flip-coin{display:grid;place-items:center;width:108px;height:108px;margin:18px auto;border:5px solid #f4d276;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5bf,#d39835 65%,#80521c);box-shadow:0 10px 24px #0006;color:#4a3214;font-size:19px;font-weight:900}.flip-coin.flipping{animation:flip-coin .7s ease-in-out}@keyframes flip-coin{50%{transform:rotateY(900deg) scale(.8)}}.mode-note{padding:8px}.game-back,.mode-action,.roulette-buttons button{padding:12px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--outline);color:var(--p)}.mode-card{margin:12px 0;padding:18px;border:1px solid #ffffff25;border-radius:28px;background:radial-gradient(ellipse at top right,#8584ff28,transparent 55%),#191923bb;backdrop-filter:blur(18px)}.mode-kicker{color:var(--p);font-size:10px;letter-spacing:.16em;font-weight:800}.mode-card h3{font-size:30px;letter-spacing:-.05em}.mode-card label{display:block;margin:16px 0 10px;color:var(--mute);font-size:13px}.mode-card input{display:block;width:100%;margin-top:5px;padding:12px;background:#ffffff10;color:var(--text);border:1px solid var(--outline);border-radius:14px;font:inherit}.mode-action{width:100%;background:color-mix(in srgb,var(--p) 25%,#171522);font-weight:700}.mode-action:disabled,.roulette-buttons button:disabled{opacity:.5}#crash-mult{display:grid;place-items:center;min-height:150px;margin:14px 0;border-radius:22px;background:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 24px),radial-gradient(ellipse at bottom,#845dff44,#10111c);font-size:clamp(36px,12vw,64px);font-weight:900;color:#b5a7ff;text-shadow:0 0 22px #906cff88}.roulette-wheel{position:relative;display:grid;place-items:center;width:142px;height:142px;margin:16px auto;border-radius:50%;background:conic-gradient(#cf4355 0 45%,#26835e 45% 52%,#262735 52% 100%);border:5px solid #b6a18a;box-shadow:0 6px 20px #0006}.roulette-wheel:before{content:"";position:absolute;inset:25%;border-radius:50%;background:#191923;border:2px solid #ffffff55}#roulette-face{position:relative;font-size:22px}#roulette-ball{position:absolute;inset:5px;border-radius:50%;text-align:center;color:white;transform:rotate(var(--turn,0deg))}.roulette-wheel.spinning #roulette-ball{transition:transform 2.6s cubic-bezier(.1,.7,.15,1)}.roulette-buttons{display:flex;gap:5px;margin-bottom:10px}.roulette-buttons button{flex:1;padding:10px 4px;font-size:12px}.roulette-buttons button:first-child{color:#ff8791}.roulette-buttons button:last-child{color:#76e7aa}#game-page[hidden],#games-home[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <main>
@@ -157,10 +161,11 @@ button:focus-visible{outline:2px solid var(--p);outline-offset:3px}button[hidden
 <section class="on" id="t-farm"><div id="market-event" aria-live="off"><span class="section-icon" id="event-icon"></span><div><strong id="event-name"></strong><small id="event-info"></small></div><b id="event-time"></b></div><div class="float"><button id="coin" aria-label="Добыть монету" oncontextmenu="return false">₿</button></div><div id="bonus"></div><h2>Перерождение</h2><div id="rebirth"></div></section>
 <section id="t-shop"><div id="shop-home"><div class="section-title"><span class="section-icon" data-icon="shop"></span><div><h3>Магазин</h3><p>Развивайте свою ферму</p></div></div><h2>Оборудование</h2><div id="shop"></div><h2>Улучшения</h2><div id="ups"></div><h2>Криптовалюты</h2><div id="coins"></div><h2>За звёзды</h2><div id="stars"></div><h2>Кейсы</h2><p class="sub case-hint">Выбери контейнер и проверь его содержимое</p><div id="cases"></div></div><div id="case-page" hidden></div></section>
 <section id="t-tree"><div class="section-title"><span class="section-icon" data-icon="branch"></span><div><h3>Развитие</h3><p>Выберите путь развития фермы</p></div></div><div id="tree-board" aria-label="Карта улучшений"></div><aside id="tree-detail" hidden></aside></section>
+<section id="t-games"><div class="section-title"><span class="section-icon" data-icon="dice"></span><div><h3>Игровой зал</h3><p>Только игровая валюта · без реальных ставок</p></div></div><div id="games-home"></div><div id="game-page" hidden></div></section>
 <section id="t-quests"><div class="section-title"><span class="section-icon" data-icon="star"></span><div><h3>Задания</h3><p>Цели обновляются каждый день</p></div></div><div id="advent"></div><div id="quest-streak"></div><h2>Сегодня</h2><div id="daily-quests"></div><h2>Достижения</h2><div id="achievements"></div></section>
 <section id="t-more"><div class="section-title"><span class="section-icon" data-icon="settings"></span><div><h3>Настройки</h3><p>Персонализация фермы</p></div></div><h2>Цветовая тема</h2><div id="bgs"></div><div id="admin-settings" hidden><h2>Администрирование</h2><label for="amount">Количество для выдачи</label><input id="amount" type="number" min="1" value="1000" inputmode="numeric" style="width:100%;padding:14px;border-radius:16px;border:0;background:var(--s3);color:var(--text);font:inherit;margin-bottom:8px"><div id="admin"></div></div><h2>Данные</h2><button id="reset">Начать заново</button></section>
 </main>
-<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button><button data-t="quests"><span data-icon="star"></span>Задания</button></nav>
+<nav aria-label="Основная навигация"><button class="on" data-t="farm"><span data-icon="farm"></span>Ферма</button><button data-t="shop"><span data-icon="shop"></span>Магазин</button><button data-t="tree"><span data-icon="branch"></span>Развитие</button><button data-t="quests"><span data-icon="star"></span>Задания</button><button data-t="games"><span data-icon="dice"></span>Игры</button></nav>
 <script>
 // Original line icons, drawn for this interface.
 const ART={
@@ -183,6 +188,7 @@ const ART={
  refresh:'<path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/>'
 };
 const icon=name=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ART[name]||ART.coin}</svg>`;
+ART.dice='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/>';
 ART.branch='<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/>';
 const KEY='miningFarm1';
 const GEAR=[['Старый ноутбук',15,.5],['Видеокарта',100,4],['Ферма из 8 карт',1100,30],['ASIC-майнер',12000,200],['Дата-центр',130000,1400]];
@@ -217,7 +223,10 @@ BRANCH.push(
  {id:'tap8',name:'Импульс пульсара',desc:'Сила клика ×1.8',cost:32000000,effect:'tap80',x:-82,y:37,icon:'coin',parent:'tap5'},
  {id:'idle8',name:'Галактическая сеть',desc:'Доход фермы ×1.8',cost:32000000,effect:'idle80',x:176,y:37,icon:'building',parent:'idle5'},
  {id:'mix7',name:'Сверхновая',desc:'Клик и доход ×2',cost:50000000,effect:'both100',x:47,y:142,icon:'star',parent:'mix6'},
- {id:'crown',name:'Сингулярное ядро',desc:'Клик и доход ×2',cost:100000000,effect:'both100',x:47,y:76,icon:'diamond',parent:'mix7'}
+ {id:'crown',name:'Сингулярное ядро',desc:'Клик и доход ×2',cost:100000000,effect:'both100',x:47,y:76,icon:'diamond',parent:'mix7'},
+ {id:'tap9',name:'Солнечный клик',desc:'Сила клика ×1.4',cost:90000000,effect:'tap40',x:-65,y:112,icon:'bolt',parent:'tap8'},
+ {id:'idle9',name:'Пульсарная сеть',desc:'Доход фермы ×1.4',cost:90000000,effect:'idle40',x:165,y:112,icon:'gpu',parent:'idle8'},
+ {id:'mix8',name:'Белый карлик',desc:'Клик и доход ×2',cost:180000000,effect:'both100',x:47,y:92,icon:'star',parent:'crown'}
 );
 const fresh=()=>({money:0,gear:GEAR.map(()=>0),ups:UPS.map(()=>0),coin:0,day:0,streak:0,refs:0,paid:0,sol:0,bg:0,reb:0,gift:0,taken:0,nodes:[],quests:{},ach:[],advent:[],totalClicks:0,totalBuys:0,totalEarned:0,t:Date.now()});
 // название, значок, цена, множитель клика
@@ -240,7 +249,7 @@ try{
     s.gift=num(d.gift);s.taken=num(d.taken);
     s.nodes=Array.isArray(d.nodes)?d.nodes.filter(id=>BRANCH.some(node=>node.id===id)):[];
     s.quests=d.quests&&typeof d.quests==='object'?d.quests:{};s.ach=Array.isArray(d.ach)?d.ach.filter(id=>typeof id==='string'):[];
-    s.advent=Array.isArray(d.advent)?d.advent.filter(n=>Number.isInteger(n)&&n>=0&&n<31):[];
+    s.advent=Array.isArray(d.advent)?[...new Set(d.advent.filter(n=>Number.isInteger(n)&&n>=0&&n<31))].slice(0,31):[];
     s.totalClicks=num(d.totalClicks);s.totalBuys=num(d.totalBuys);s.totalEarned=num(d.totalEarned);
     s.t=num(d.t)||Date.now();
   }
@@ -255,7 +264,7 @@ const effects={tap:[1,0],tap25:[1.25,0],idle20:[0,1.2],tap40:[1.4,0],both15:[1.1
 const multiplier=kind=>s.nodes.reduce((m,id)=>{const node=BRANCH.find(n=>n.id===id);return m*(node?(effects[node.effect][kind]||1):1)},1);
 const baseRate=()=>GEAR.reduce((a,g,i)=>a+g[2]*s.gear[i],0)*(1+.25*s.ups[1])*(1+s.reb)*multiplier(1);
 const rate=()=>baseRate()*market().factor;
-const power=()=>((2**s.ups[0]*(1+s.reb)+Math.floor(rate()*.05))*COINS[s.coin][3]*(s.sol?2:1))*multiplier(0)+Number(s.nodes.includes('root'));
+const power=()=>((2**s.ups[0]*(1+s.reb)+Math.floor(baseRate()*.05))*COINS[s.coin][3]*(s.sol?2:1))*multiplier(0)+Number(s.nodes.includes('root'));
 const gearCost=i=>Math.ceil(GEAR[i][1]*1.15**s.gear[i]);
 const upCost=i=>Math.ceil(UPS[i][2]*UPS[i][3]**s.ups[i]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('note').textContent='Сохранение недоступно в этом браузере'}};
@@ -289,7 +298,7 @@ function tick(offline=false){
   if(awayAt!==null)return;
   const now=Date.now(),dt=Math.max(now-s.t,0)/1000;
   s.t=now;
-  const gain=rate()*(offline?Math.min(dt,8*3600)*0.1:dt)*(offline?1:market(now).factor);
+  const gain=baseRate()*(offline?Math.min(dt,8*3600)*0.1:dt)*(offline?1:market(now).factor);
   s.money+=gain;s.totalEarned+=gain;
   if(offline&&dt>5&&gain>=1)$('note').textContent='Пока вас не было, ферма добыла '+fmt(gain)+' (10% дохода)';
 }
@@ -323,7 +332,7 @@ const coins=COINS.slice(1).map((c,i)=>button('coins',()=>{
 let last=0,gaps=[],blocked=0,won=[]; // won: монеты за последние клики серии
 function human(e){
   const now=performance.now();
-  if(!e.isTrusted||e.detail===0||now<blocked)return false;
+  if(!e.isTrusted||now<blocked)return false;
   const gap=now-last;
   if(gap<70)return false; // не чаще 14 кликов в секунду
   last=now;
@@ -411,10 +420,10 @@ function openAdmin(){
     if(scope==='user'&&!/^\\d{5,20}$/.test(target)){$('note').textContent='Укажи корректный Telegram ID';return}
     if(scope==='user'){$('note').textContent='Для настройки другому игроку нужен сервер бота; локально изменение не применено';return}
     const key='miningCaseLuck:'+ (scope==='all'?'all':'self');
-    localStorage.setItem(key,String(value));caseLuck=value;
+    try{localStorage.setItem(key,String(value))}catch(e){$('note').textContent='Сохранение недоступно в этом браузере';return}caseLuck=value;
     $('note').textContent='Множитель редких наград: ×'+value+(scope==='all'?' (только этот браузер)':'');render();
   };
-  const stored=Number(localStorage.getItem('miningCaseLuck:self'))||1,global=Number(localStorage.getItem('miningCaseLuck:all'))||1;caseLuck=Math.max(stored,global);$('luck-value').value=caseLuck;
+  let stored=1,global=1;try{stored=Number(localStorage.getItem('miningCaseLuck:self'))||1;global=Number(localStorage.getItem('miningCaseLuck:all'))||1}catch(e){}caseLuck=Math.max(stored,global);$('luck-value').value=caseLuck;
   const add=(name,info,change)=>{
     const b=button('admin',()=>grant(change)),[n,c]=b.querySelectorAll('b');
     n.textContent=name;c.textContent='+';b.querySelector('small').textContent=info;
@@ -423,7 +432,7 @@ function openAdmin(){
   GEAR.forEach((g,i)=>add(g[0],'Добавить штук (до 1000)',n=>s.gear[i]=cap(s.gear[i]+n,1000)));
   UPS.forEach((u,i)=>add(u[0],'Добавить уровней (до 40)',n=>s.ups[i]=cap(s.ups[i]+n,40)));
   add('Перерождения','Добавить (до 1000)',n=>s.reb=cap(s.reb+n,1000));
-  add('Все узлы развития','Открыть всю ветку',()=>{s.nodes=BRANCH.flat().map(node=>node.id)});
+  add('Все узлы развития','Открыть всю ветку',()=>{s.nodes=BRANCH.map(node=>node.id)});
   add('Все криптовалюты','Открыть все и Solana',()=>{s.coin=COINS.length-1;s.sol=1});
   render();
 }
@@ -462,12 +471,14 @@ let selectedNode='root';
 function setupTreePan(board,world){
   let pointer=null,startX=0,startY=0,baseX=0,baseY=0,moved=false;
   const position=()=>{const minX=board.clientWidth-world.offsetWidth,maxX=0,minY=board.clientHeight-world.offsetHeight,maxY=0;world.dataset.x=Math.max(minX,Math.min(maxX,Number(world.dataset.x)||0));world.dataset.y=Math.max(minY,Math.min(maxY,Number(world.dataset.y)||0));world.style.transform=`translate(${world.dataset.x}px,${world.dataset.y}px)`};
-  const root=BRANCH.find(n=>n.id==='root');world.dataset.x=String(board.clientWidth/2-(root.x+70)*5);world.dataset.y=String(board.clientHeight/2-(root.y+10)*5);position();
+  let centered=false;
+  const center=()=>{if(!board.clientWidth||!board.clientHeight)return;const pos=world._rootPosition;world.dataset.x=String(board.clientWidth/2-pos.x);world.dataset.y=String(board.clientHeight/2-pos.y);centered=true;position()};
+  center();
   board.addEventListener('pointerdown',e=>{if(e.target.closest('.map-node'))return;pointer=e.pointerId;startX=e.clientX;startY=e.clientY;baseX=Number(world.dataset.x)||0;baseY=Number(world.dataset.y)||0;moved=false;board.setPointerCapture(pointer)});
   board.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;world.dataset.x=String(baseX+dx);world.dataset.y=String(baseY+dy);position()});
   const end=e=>{if(pointer!==e.pointerId)return;pointer=null};board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
   board.addEventListener('wheel',e=>{world.dataset.x=String((Number(world.dataset.x)||0)-e.deltaX);world.dataset.y=String((Number(world.dataset.y)||0)-e.deltaY);position()},{passive:true});
-  new ResizeObserver(position).observe(board);
+  new ResizeObserver(()=>centered?position():center()).observe(board);
 }
 function treeCanBuy(node){
   return !s.nodes.includes(node.id)&&(!node.parent||s.nodes.includes(node.parent));
@@ -483,12 +494,14 @@ function renderTree(){
   if(!board.dataset.ready){
     board.innerHTML='<div class="map-world"><svg class="map-links" aria-hidden="true"></svg></div>';
     const world=board.querySelector('.map-world');
-    const links=board.querySelector('svg'),minX=-70,maxX=175,minY=-10,maxY=130;
+    const links=board.querySelector('svg'),minX=Math.min(...BRANCH.map(n=>n.x))-12,maxX=Math.max(...BRANCH.map(n=>n.x))+12,minY=Math.min(...BRANCH.map(n=>n.y))-12,maxY=Math.max(...BRANCH.map(n=>n.y))+16;
     world.style.width=(maxX-minX)*5+'px';world.style.height=(maxY-minY)*5+'px';
     links.setAttribute('viewBox',`0 0 ${(maxX-minX)*5} ${(maxY-minY)*5}`);
     const coords=n=>({x:(n.x-minX)*5,y:(n.y-minY)*5});
+    world._rootPosition=coords(BRANCH.find(n=>n.id==='root'));
     BRANCH.filter(n=>n.parent).forEach(n=>{
-      const p=BRANCH.find(v=>v.id===n.parent),a=coords(p),b=coords(n),line=document.createElementNS('http://www.w3.org/2000/svg','line');
+      const p=BRANCH.find(v=>v.id===n.parent);if(!p)return;
+      const a=coords(p),b=coords(n),line=document.createElementNS('http://www.w3.org/2000/svg','line');
       for(const [k,v] of Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y}))line.setAttribute(k,v);
       line.dataset.child=n.id;links.append(line);
     });
@@ -526,7 +539,7 @@ function renderTree(){
   buy.textContent=owned?'Установлено':!available?'Сначала откройте связь':'Открыть · '+fmt(n.cost);
 }
 // Новогодний адвент: 31 декабря 2026 — 30 января 2027 включительно.
-const ADVENT_START=Date.UTC(2026,11,31),ADVENT_END=Date.UTC(2027,0,31);
+const ADVENT_START=new Date(2026,11,31).getTime(),ADVENT_END=new Date(2027,0,31).getTime();
 const ADVENT_REWARDS=Array.from({length:31},(_,i)=>{
   const day=i+1;
   if(day===1)return {coins:25000,label:'Праздничный старт'};
@@ -538,7 +551,8 @@ const ADVENT_REWARDS=Array.from({length:31},(_,i)=>{
 });
 function adventDay(now=Date.now()){
   if(now<ADVENT_START||now>=ADVENT_END)return -1;
-  return Math.floor((now-ADVENT_START)/86400000);
+  const d=new Date(now),start=new Date(ADVENT_START);
+  return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);
 }
 function claimAdvent(day){
   if(day!==adventDay()||s.advent.includes(day))return;
@@ -677,8 +691,48 @@ function renderCases(){
   [...box.children].forEach(card=>card.disabled=caseSpinning);
   if(activeCase>=0&&$('case-page')&&!$('case-page').hidden){$('case-page').querySelector('.case-open').disabled=caseSpinning||s.money<CASES[activeCase].price}
 }
+let activeGame=null,gameTimer=null,crashStart=0,crashBust=0,crashBet=0,crashPaid=false;
+function gamePage(name){
+  activeGame=name;const home=$('games-home'),page=$('game-page');home.hidden=true;page.hidden=false;
+  if(name==='crash')page.innerHTML=`<button class="game-back" onclick="stopGame()">← Игровой зал</button><article class="mode-card crash-card"><div class="mode-kicker">RISK / REWARD</div><h3>CRASH</h3><p>Забери ставку до того, как множитель рухнет</p><div id="crash-mult">1.00×</div><label>Ставка в монетах <input id="crash-bet" type="number" min="1" value="100"></label><button id="crash-action" class="mode-action">Запустить раунд</button><small id="crash-hint">Краш-множитель генерируется локально на этом устройстве.</small></article>`;
+  else if(name==='flip'){
+    page.innerHTML=`<button class="game-back" onclick="stopGame()">← Игровой зал</button><article class="mode-card"><div class="mode-kicker">COIN FLIP</div><h3>Орёл или решка</h3><p>Выбери сторону монеты. Верный выбор приносит ×1.9 от ставки.</p><div class="flip-coin" id="flip-coin">?</div><label>Ставка в монетах <input id="flip-bet" type="number" min="1" value="100"></label><div class="roulette-buttons"><button data-side="Орел">Орёл</button><button data-side="Решка">Решка</button></div><small id="flip-hint" role="status">Выбери сторону</small></article>`;
+    page.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>flipCoin(b.dataset.side));
+  }
+  else page.innerHTML=`<button class="game-back" onclick="stopGame()">← Игровой зал</button><article class="mode-card roulette-card"><div class="mode-kicker">LUCKY SPIN</div><h3>Рулетка</h3><p>Красное/чёрное ×2 · зелёное ×14</p><div class="roulette-wheel" id="roulette-wheel"><div id="roulette-ball">●</div><b id="roulette-face">?</b></div><label>Ставка в монетах <input id="roulette-bet" type="number" min="1" value="100"></label><div class="roulette-buttons"><button data-choice="red">Красное</button><button data-choice="black">Чёрное</button><button data-choice="green">Зелёное · ×14</button></div><small id="roulette-hint">Результат случайный; игра ведётся только на внутриигровые монеты.</small></article>`;
+  if(name==='crash')$('crash-action').onclick=crashAction;
+  else page.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>spinRoulette(b.dataset.choice));
+}
+function stopGame(){clearTimeout(gameTimer);clearInterval(gameTimer);gameTimer=null;crashStart=0;crashBet=0;activeGame=null;$('game-page').innerHTML='';$('game-page').hidden=true;$('games-home').hidden=false;save();renderGames()}
+function gameBet(input){const n=Math.floor(Number($(input).value));if(!Number.isFinite(n)||n<1||n>s.money){$('note').textContent='Ставка должна быть от 1 до '+fmt(s.money);return 0}return n}
+function crashAction(){
+  if(activeGame!=='crash')return;
+  const button=$('crash-action');
+  if(!crashStart){const bet=gameBet('crash-bet');if(!bet)return;s.money-=bet;crashBet=bet;crashStart=Date.now();crashPaid=false;crashBust=1.12+Math.random()*4.5;button.textContent='Забрать ×1.00';save();render();gameTimer=setInterval(()=>{if(!crashStart)return;const m=Math.exp((Date.now()-crashStart)/5000);$('crash-mult').textContent=m.toFixed(2)+'×';button.textContent='Забрать ×'+m.toFixed(2);if(m>=crashBust){clearInterval(gameTimer);gameTimer=null;crashStart=0;$('crash-mult').textContent='CRASH';button.textContent='Раунд завершён';button.disabled=true;$('crash-hint').textContent='Ставка сгорела. Можно запустить новый раунд.';render();save()}},50);return}
+  const multiplier=Math.exp((Date.now()-crashStart)/5000);if(multiplier>=crashBust){clearInterval(gameTimer);gameTimer=null;crashStart=0;$('crash-mult').textContent='CRASH';button.textContent='Раунд завершён';button.disabled=true;$('crash-hint').textContent='Ставка сгорела';save();render();return}clearInterval(gameTimer);gameTimer=null;crashStart=0;crashPaid=true;const reward=Math.floor(crashBet*multiplier);s.money+=reward;$('crash-mult').textContent=multiplier.toFixed(2)+'×';$('crash-action').textContent='Выигрыш +'+fmt(reward);$('crash-action').disabled=true;$('crash-hint').textContent='Нажми «Игровой зал», чтобы сыграть ещё.';render();save();buzz();
+}
+function spinRoulette(choice){
+  if(activeGame!=='roulette'||gameTimer)return;const bet=gameBet('roulette-bet');if(!bet)return;
+  s.money-=bet;save();render();const wheel=$('roulette-wheel'),ball=$('roulette-ball'),face=$('roulette-face'),hint=$('roulette-hint');
+  wheel.classList.add('spinning');ball.style.setProperty('--turn',(1440+Math.random()*1080)+'deg');face.textContent='…';
+  const r=Math.random(),landed=r<1/14?'green':r<15/28?'red':'black',mult=landed==='green'?14:2,win=choice===landed?bet*mult:0;
+  if(win)s.money+=win;save();render();
+  gameTimer=setTimeout(()=>{gameTimer=null;wheel.classList.remove('spinning');face.textContent=landed==='green'?'0':'●';face.className=landed;hint.textContent=win?'Победа! Начислено '+fmt(win)+' монет.':'Не повезло — ставка потеряна.';render();buzz()},2600);
+}
+function flipCoin(side){
+  if(activeGame!=='flip'||gameTimer)return;
+  const bet=gameBet('flip-bet');if(!bet)return;
+  const result=Math.random()<.5?'Орел':'Решка',win=side===result?Math.floor(bet*1.9):0;
+  s.money+=win-bet;save();render();
+  const coin=$('flip-coin'),hint=$('flip-hint');coin.classList.add('flipping');coin.textContent='…';
+  gameTimer=setTimeout(()=>{gameTimer=null;coin.classList.remove('flipping');coin.textContent=result;hint.textContent=win?'Победа! +'+fmt(win)+' монет с учётом ставки':'Выпало: '+result+'. Ставка потеряна.';buzz()},700);
+}
+function renderGames(){
+  const home=$('games-home');if(!home||activeGame||home.dataset.ready)return;home.dataset.ready='1';
+  home.innerHTML=`<article class="mode-tile crash-tile" onclick="gamePage('crash')"><span class="section-icon">${icon('bolt')}</span><div><strong>CRASH</strong><small>Поймай момент и забери множитель</small></div><b>Играть →</b></article><article class="mode-tile roulette-tile" onclick="gamePage('roulette')"><span class="section-icon">${icon('dice')}</span><div><strong>Рулетка</strong><small>Красное, чёрное или редкое зелёное</small></div><b>Играть →</b></article><article class="mode-tile flip-tile" onclick="gamePage('flip')"><span class="section-icon">${icon('coin')}</span><div><strong>Орёл или решка</strong><small>Быстрый бросок монеты · выплата ×1.9</small></div><b>Играть →</b></article><p class="mode-note">Все режимы используют только монеты игры. Без покупки ставок за реальные деньги.</p>`;
+}
 function render(){
-  renderCases();
+  renderGames();renderCases();
   renderQuests();renderTree();
   const part=Math.min(s.money/rebCost(),1);
   if($('fill').style)$('fill').style.width=part*100+'%';
@@ -686,14 +740,14 @@ function render(){
   fill(rebBtn,sure?'Нажмите ещё раз для подтверждения':'Переродиться (было: '+s.reb+')','Сброс фермы, доход ×'+(2+s.reb)+' навсегда',rebCost());
   STARS.forEach(([id,name,price],i)=>{
     const own=id==='sol'&&s.sol;
-    fill(stars[i],name,own?'Уже куплено':'Оплата звёздами',price);
+    fill(stars[i],name,own?'Уже куплено':'Оплата звёздами',isAdmin?0:price);
     stars[i].querySelectorAll('b')[1].textContent=own?'✓':isAdmin?'Бесплатно':price+' ★';
     stars[i].disabled=!!own;
   });
   const done=s.day>=today();
   fill(bonusBtn,'Ежедневный бонус',done?'Получен, приходите завтра':'День '+nextStreak()+' из 7, нажмите',daily());
   bonusBtn.disabled=done;
-  if(done)bonusBtn.querySelectorAll('b')[1].textContent='✓';
+  bonusBtn.querySelectorAll('b')[1].textContent=done?'✓':fmt(daily());
   fill(inviteBtn,'Пригласить друга','Приглашено: '+s.refs,REF);
   inviteBtn.disabled=false;
   $('money').textContent=fmt(s.money);
@@ -758,7 +812,6 @@ assignIcons(shop,cardIcons);assignIcons(ups,['tap','bolt']);assignIcons(coins,['
 $('coin').innerHTML=icon('coin');
 $('settings-toggle').innerHTML=icon('settings');
 $('settings-toggle').onclick=()=>switchTab('more');
-if(location.hash.startsWith('#case-')){const index=Number(location.hash.slice(6));if(Number.isInteger(index)&&CASES[index]){switchTab('shop');caseRoute(index)}}
 window.Telegram?.WebApp?.ready();
 window.Telegram?.WebApp?.expand();
 // При загрузке старое сохранение считается офлайн-доходом.
@@ -785,11 +838,18 @@ function switchTab(name){
   tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===name));
   document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='t-'+name));
   if(name!=='shop'&&caseSpinning)finishSpin?.();
+  if(name!=='games'&&activeGame){stopGame()}
   if(name==='shop'&&location.hash.startsWith('#case-'))caseRoute(Number(location.hash.slice(6)));
   else if(name==='shop'&&activeCase>=0)caseRoute(-1);
   scrollTo({top:0,behavior:'smooth'});
 }
 tabs.forEach(t=>t.onclick=()=>switchTab(t.dataset.t));
+if(location.hash.startsWith('#case-')){const i=Number(location.hash.slice(6));if(Number.isInteger(i)&&CASES[i]){switchTab('shop');caseRoute(i)}}
+else if(location.hash==='#games')switchTab('games');
+addEventListener('hashchange',()=>{
+ if(location.hash.startsWith('#case-')){const i=Number(location.hash.slice(6));if(Number.isInteger(i)&&CASES[i]){switchTab('shop');caseRoute(i)}}
+ else if(activeCase>=0)caseRoute(-1);
+});
 document.addEventListener('pointerdown',e=>{
   const b=e.target.closest('button');
   if(!b||b.disabled)return;
