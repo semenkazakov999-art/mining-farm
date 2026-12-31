@@ -496,7 +496,13 @@ function renderTree(){
       const b=document.createElement('button'),pos=coords(n);b.className='map-node';b.dataset.id=n.id;
       b.style.left=pos.x+'px';b.style.top=pos.y+'px';
       b.innerHTML=`<span class="map-orb">${icon(n.icon)}<i class="spark-layer"></i></span><span class="map-label">${n.name}</span>`;
-      b.onclick=()=>{selectedNode=n.id;renderTree();buzz()};world.append(b);
+      b.onclick=()=>{
+        if(selectedNode===n.id&&treeCanBuy(n)){
+          if(s.money<n.cost){$('note').textContent='Нужно ещё '+fmt(n.cost-s.money)+' монет';buzz();return}
+          treeBuy(n);return;
+        }
+        selectedNode=n.id;renderTree();buzz();
+      };world.append(b);
     });
     setupTreePan(board,world);
     board.dataset.ready='1';
